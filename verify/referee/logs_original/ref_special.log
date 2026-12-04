@@ -1,0 +1,39 @@
+|x-a|^2-|x-b|^2 == F (gamma=cos theta):                        True
+parallel: |x-a|^2-|x-b|^2 == F_par:                            True
+F = A + p*B with A, B:                                         (-(-pp + q)*(pp + q), 2*(gamma*q - pp))
+Res_pp(A,B) =                                                  4*q**2*(gamma - 1)*(gamma + 1)
+  -> vanishes identically iff gamma^2 = 1:                     4*q**2*(gamma - 1)*(gamma + 1)
+  factor_list over Q(i[,sqrt2]) at gamma=0: #factors           1
+  factor_list over Q(i[,sqrt2]) at gamma=1/2: #factors         1
+  factor_list over Q(i[,sqrt2]) at gamma=-1/3: #factors        1
+  factor_list over Q(i[,sqrt2]) at gamma=sqrt(2)/2: #factors   1
+  factor_list over Q(i[,sqrt2]) at gamma=99/100: #factors      1
+  at gamma=1 F factors as:                                     (-pp + q)*(2*p - pp - q)
+  at gamma=-1 F factors as:                                    -(pp + q)*(2*p - pp + q)
+parallel: A, B:                                                (-h**2 + pp**2 - q**2, 2*(-pp + q))
+parallel: Res_pp(A,B) =                                        -4*h**2
+partials of F  (p, pp, q):                                     [2*(gamma*q - pp), -2*(p - pp), 2*(gamma*p - q)]
+partials of F_par (p, pp, q):                                  [2*(-pp + q), -2*(p - pp), 2*(p - q)]
+f_pp/f_q =                                                     (-2*gamma*pp*q + pp**2 + q**2)/(gamma*pp**2 + gamma*q**2 - 2*pp*q)
+  equals author's ratio:                                       True
+Psi =                                                          2*(gamma - 1)*(gamma + 1)*(8*gamma**2*pp**3*q**3 + gamma*pp**6 - 9*gamma*pp**4*q**2 - 9*gamma*pp**2*q**4 + gamma*q**6 + 8*pp**3*q**3)/((gamma*pp**2 + gamma*q**2 - 2*pp*q)**2*(-2*gamma*pp*q + pp**2 + q**2)**2)
+  equals author's Psi:                                         True
+  coefficient of pp^3 q^3 in numerator:                        16*(gamma - 1)*(gamma + 1)*(gamma**2 + 1)
+  numerator coefficients (must not all vanish for real gamma, |gamma|<1): [2*gamma*(gamma - 1)*(gamma + 1), -18*gamma*(gamma - 1)*(gamma + 1), 16*(gamma - 1)*(gamma + 1)*(gamma**2 + 1), -18*gamma*(gamma - 1)*(gamma + 1), 2*gamma*(gamma - 1)*(gamma + 1)]
+parallel: ratio =                                              (h**2 + pp**2 - 2*pp*q + q**2)/((-h - pp + q)*(h - pp + q))
+parallel: Psi =                                                -4*h**2*(h**4 + 3*pp**4 - 12*pp**3*q + 18*pp**2*q**2 - 12*pp*q**3 + 3*q**4)/((-h - pp + q)**2*(h - pp + q)**2*(h**2 + pp**2 - 2*pp*q + q**2)**2)
+  equals author's -4h^2(h^4+3(pp-q)^4)/((pp-q)^4-h^4)^2:       True
+intersecting dependent=p: F divides numerator of T ?           False
+parallel     dependent=p: F divides numerator of T ?           False
+intersecting dependent=pp: F divides numerator of T ?          False
+parallel     dependent=pp: F divides numerator of T ?          False
+intersecting dependent=q: F divides numerator of T ?           False
+parallel     dependent=q: F divides numerator of T ?           False
+spot checks at specific gamma (remainder zero?):
+  gamma=0                                                      [False, False, False]
+  gamma=1/2                                                    [False, False, False]
+  gamma=-1/2                                                   [False, False, False]
+  gamma=1/3                                                    [False, False, False]
+  gamma=9/10                                                   [False, False, False]
+  gamma=-99/100                                                [False, False, False]
+gammas (complex) killing all numerator coefficients:           [{gamma: -1}, {gamma: 1}]

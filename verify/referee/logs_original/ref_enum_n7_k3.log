@@ -1,0 +1,8 @@
+n=7 k=3 ; lemma patterns read: 382 ; distinct canonical: {4: 3, 5: 157, 6: 222}
+level 3: 3 patterns
+level 4: raw extensions 129, killed by lemmas 3, surviving patterns up to isomorphism 22  (0.0s)
+level 5: raw extensions 3239, killed by lemmas 1606, surviving patterns up to isomorphism 182  (0.2s)
+level 6: raw extensions 39444, killed by lemmas 39410, surviving patterns up to isomorphism 8  (2.5s)
+level 7: raw extensions 686, killed by lemmas 686, surviving patterns up to isomorphism 0  (0.1s)
+RESULT n=7 k=3 : surviving 7-point patterns = 0
+python3 scripts/ref_enum.py 7 3 $A/cegar_n6_k3.json  2.84s user 0.02s system 99% cpu 2.874 total

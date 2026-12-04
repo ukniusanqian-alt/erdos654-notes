@@ -1,0 +1,38 @@
+=== E1: Feng-type sets  (+-s,0), (0,+-t),  s odd, t = 2*odd  (no four concyclic: s1*s2 odd, t1*t2 = 4 mod 8)
+    n=4m, trivial upper bound D <= 3m-1 = 3n/4-1;  Theorem A lower bound 3n/4 - C n^(8/9)
+    m=  10 n=   40  D(A)=   29  3n/4=  30.0  D(A)-3n/4=  -1.0  n^(8/9)=27  min D(x)=20
+    m=  25 n=  100  D(A)=   74  3n/4=  75.0  D(A)-3n/4=  -1.0  n^(8/9)=60  min D(x)=50
+    m=  50 n=  200  D(A)=  149  3n/4= 150.0  D(A)-3n/4=  -1.0  n^(8/9)=111  min D(x)=100
+    m= 100 n=  400  D(A)=  299  3n/4= 300.0  D(A)-3n/4=  -1.0  n^(8/9)=206  min D(x)=200
+    m= 200 n=  800  D(A)=  599  3n/4= 600.0  D(A)-3n/4=  -1.0  n^(8/9)=381  min D(x)=400
+    m= 400 n= 1600  D(A)= 1199  3n/4=1200.0  D(A)-3n/4=  -1.0  n^(8/9)=705  min D(x)=800
+=== E2: plain integer cross (+-i,0),(0,+-j), i,j<=m (HAS concyclic quadruples; the two-line bound does not use that hypothesis)
+    m=  25 n=  100  D(A)=   74  3n/4=  75.0  diff=  -1.0
+    m= 100 n=  400  D(A)=  298  3n/4= 300.0  diff=  -2.0
+    m= 400 n= 1600  D(A)= 1197  3n/4=1200.0  diff=  -3.0
+=== E3: adversarial cross: Q chosen to hit every 'negative' same-line distance of the top point p*
+    Q = {+-sqrt(|p'|(|p'|+2p*))}: p* then has D = n/2-1, but the other points do not
+    m=  25 n=  100  D(p*)=   49 (n/2-1=49)  D(A)=   74  3n/4=  75.0  diff=  -1.0
+    m= 100 n=  400  D(p*)=  199 (n/2-1=199)  D(A)=  299  3n/4= 300.0  diff=  -1.0
+    m= 400 n= 1600  D(p*)=  799 (n/2-1=799)  D(A)= 1199  3n/4=1200.0  diff=  -1.0
+=== E4: two lines at 60 degrees: (p,0) and q*(1/2,sqrt3/2); |.|^2 = p^2 - p q + q^2
+    AP/AP   n=  201  D(A)=  174  3n/4= 150.8  diff= +23.2
+    random  n=  200  D(A)=  199  3n/4= 150.0  diff= +49.0
+    AP/AP   n=  801  D(A)=  698  3n/4= 600.8  diff= +97.2
+    random  n=  800  D(A)=  798  3n/4= 600.0  diff=+198.0
+    AP/AP   n= 2001  D(A)= 1749  3n/4=1500.8  diff=+248.2
+    random  n= 2000  D(A)= 1994  3n/4=1500.0  diff=+494.0
+=== E5: two parallel lines (i,0),(i,h), h^2 = 2 (claimed D >= n - C n^(8/9))
+    n=  100  D(A)=   99  n-D(A)=1
+    n=  400  D(A)=  399  n-D(A)=1
+    n= 1000  D(A)=  999  n-D(A)=1
+=== E6: exact test of Lemma 1 on random k-line sets with rational coordinates (no four concyclic enforced)
+    k=2: 200 random sets (rejected 1 with concyclic quadruples), 4800 (line, orientation, x) checks, violations of Lemma 1: 0
+    k=3: 200 random sets (rejected 0 with concyclic quadruples), 6004 (line, orientation, x) checks, violations of Lemma 1: 0
+    k=4: 200 random sets (rejected 0 with concyclic quadruples), 6404 (line, orientation, x) checks, violations of Lemma 1: 0
+    k=5: 200 random sets (rejected 1 with concyclic quadruples), 8008 (line, orientation, x) checks, violations of Lemma 1: 0
+=== E7: Theorem B sanity: k lines through the origin with integer direction vectors, points t*(a,b), t=+-1..+-m
+    k=3 n= 360  D(A)= 268  n/3+2n/(3k)=200.0  (these sets may contain concyclic quadruples; only a plausibility check)
+    k=4 n= 480  D(A)= 297  n/3+2n/(3k)=240.0  (these sets may contain concyclic quadruples; only a plausibility check)
+    k=6 n= 480  D(A)= 447  n/3+2n/(3k)=213.3  (these sets may contain concyclic quadruples; only a plausibility check)
+python3 -u scripts/ref_lines_experiments.py  175.22s user 2.13s system 85% cpu 3:27.11 total

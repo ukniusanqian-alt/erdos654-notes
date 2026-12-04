@@ -1,0 +1,11 @@
+# scratch produced by verify_all.py
+_work/
+# local working material (downloads, virtual environment, build clones); never part of the repository
+.scratch/
+__pycache__/
+*.pyc
+# LaTeX by-products
+note/*.aux
+note/*.log
+note/*.out
+note/*.toc

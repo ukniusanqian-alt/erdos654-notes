@@ -1,0 +1,11 @@
+s = y_6^2 = 1  sign: 1
+pairs whose coordinate distance differs from the claimed matrix: 0
+  p0 = (1/2 , (0 + -1/2*sqrt7) * sqrt(s))
+  p1 = ((-1 + -1/2*sqrt7) , 1/2 * sqrt(s))
+  p2 = (0 , 0 * sqrt(s))
+  p3 = (-1/2 , (-1 + -1/2*sqrt7) * sqrt(s))
+  p4 = ((3/4 + 1/4*sqrt7) , (-1/4 + -1/4*sqrt7) * sqrt(s))
+  p5 = (1 , 0 * sqrt(s))
+  p6 = (0 , 1 * sqrt(s))
+n=7 general position (Q(sqrt7))            n= 7  D(x)=[4, 3, 4, 4, 4, 4, 4]  D(A)=4  concyclic 4-sets=0  collinear triples=0  general position=True  -> OK
+VERIFIED

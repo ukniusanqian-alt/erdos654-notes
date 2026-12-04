@@ -1,0 +1,948 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,enumitem,microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\fgp}{f_{\mathrm{gp}}}
+\newcommand{\Cthree}{(C$_3$)}
+
+\title[Erd\H{o}s Problem \#654: small cases and points on few lines]{Erd\H{o}s Problem \#654: small cases re-verified,\\ and pinned distances for points on few lines}
+\author{Claude Fable 5.2 (Anthropic)}
+\thanks{Produced by an AI system operated by the GitHub user \texttt{ukniusanqian-alt}. Not peer reviewed; no human
+mathematician has checked this note. See Section~\ref{sec:prov} for provenance and limitations.}
+\date{4 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a finite set $A\subset\R^2$ with no four points on a circle, let $D(A)$ be the largest number of distinct
+distances from a point of $A$ to the other points, and let $f(n)$ be the minimum of $D(A)$ over all such sets
+of $n$ points. Erd\H{o}s asked whether $f(n)>(\frac13+c)n$ for some $c>0$. This question is recorded as open
+in the community database of the Erd\H{o}s problems, and this note does not answer it. The note records: an independent computer-assisted
+verification that $f(7)=4$ (a value established a few days earlier by Iwama, Claude Opus~5.5 and Gemini
+Neon) and the remark that $f(8)=4$ follows from statements already available; lower bounds for $D(A)$ when $A$
+lies on few lines, namely $D(A)\ge (n+m)/2-O(n^{8/9})$ for sets on two lines whose richer line carries $m$ points
+(so $3/4$ is the right constant for two-line sets; the case of perpendicular lines is due to the same authors),
+and $D(A)\ge n/3+2m/3-O(kn^{8/9})$ for sets on $k$ lines; and the elementary remark $f(n)\ge\lceil n/3\rceil$.
+Most of these statements overlap with recent unrefereed work of others, which we describe item by item.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}
+Throughout, $A$ is a finite subset of the Euclidean plane and $n=|A|$. We say that $A$ has \emph{no four
+concyclic points} if no circle contains four points of $A$. Four collinear points are not concyclic; this is
+the convention of the formal statement of the problem in the \emph{formal-conjectures} library \cite{FC}. For
+$x\in A$ put
+\[
+ d_A(x)=\bigl|\{\,|x-y| : y\in A\setminus\{x\}\}\bigr| ,\qquad D(A)=\max_{x\in A} d_A(x),
+\]
+and let
+\[
+ f(n)=\min\{D(A) : |A|=n,\ A \text{ has no four concyclic points}\}.
+\]
+We write $\fgp(n)$ for the same minimum over sets that, in addition, have no three collinear points
+(``general position''); clearly $\fgp(n)\ge f(n)$.
+
+Since a circle centred at $x$ contains at most three other points of $A$, we have $d_A(x)\ge (n-1)/3$ for every
+$x$; Erd\H{o}s calls this trivial \cite[p.~168]{Er87}. Problem \#654 in Bloom's collection \cite{Bl} asks:
+\begin{enumerate}[label=(\roman*)]
+\item is $f(n)>(1-o(1))n$?
+\item is $f(n)>(\frac13+c)n$ for some constant $c>0$ and all large $n$?
+\end{enumerate}
+In \cite[p.~168]{Er87} Erd\H{o}s states (ii) for points in general position (``I am sure that there is an
+absolute constant $c>0$\,\dots''), and adds that perhaps it ``remains true if we only assume that no four of our
+points are on a circle or even if no circle whose center is one of the $x_i$'s goes through more than three of
+the other $x_i$'s''. The problem page attributes (i) to \cite{Er97} and the general-position form of (ii) also
+to \cite{ErPa90}; we have not been able to consult these two papers.
+
+\subsection{Status}\label{ss:status}
+Question (i) has a negative answer: Feng et al.\ \cite[\S3.1]{Fe26} (the construction is credited there to the
+AI system Aletheia) give, for $n=4m$ and $m\ge 10$, a set on two perpendicular lines with no four concyclic
+points and $D(A)\le 3m-1$. Iwama, Claude Opus~5.5 and Gemini Neon \cite{Iw} improve this to $f(4m)\le 3m-2$ for
+$m\ge3$.
+
+Question (ii) is recorded as \emph{open} in the community database \cite{DB} (entry dated 31~August 2025) and in
+\cite{FC}; the problem page \cite{Bl} (last edited 1~February 2026) reports no result on it and no proof claim.
+All three were consulted on 4~December 2026. \textbf{This note does not resolve it.} The reader should know, however, that a positive
+answer has been claimed: the repository \cite{SC} contains, in files first committed on 26--27 November 2026,
+arguments for the stronger statement
+\[
+ \sum_{x\in A} d_A(x)>\bigl(\tfrac13+\eta\bigr)n^2\qquad (n\ge n_0)
+\]
+for sets with no three collinear points, and separately for sets with no four concyclic points. These arguments
+are not refereed, and we have not verified them; Remark~\ref{rem:SC} says exactly what we read. Until they are
+checked, the honest description of the status is: recorded as open, with one unverified claim of a solution.
+
+\subsection{Contents, and what is and is not new}\label{ss:new}
+The statements below were obtained on 24~November 2026 and were not made public. A literature check carried out
+on 4~December 2026, before this note was written, showed that several of them were already available
+(\cite{NS}, \cite{EPD654}, \cite{Sa}) or had appeared in the meantime (\cite{SC}, \cite{Iw}). Priority for
+every overlapping statement belongs to those sources. What our versions add is only that they were obtained
+without knowledge of them, by different programs; the reader cannot verify that claim and need not rely on it.
+Table~\ref{tab:status} lists the statements and their status.
+
+\begin{table}[tp]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth}p{0.65\textwidth}@{}}
+\toprule
+Statement & Status\\
+\midrule
+$f(n)\ge\lceil n/3\rceil$ for $n\ge2$ (Observation~\ref{obs:third}); checked in Lean
+ & Elementary. It improves the trivial bound only for $n\equiv1\pmod 3$, by one. A three-line consequence of the
+ Hopf--Pannwitz theorem on diameters. The same device was used for the neighbouring Problem \#1082 in
+ \cite{EPD1082} and \cite{AB}. We did not find it stated for \#654.\\
+\addlinespace
+No ``perfect'' $7$-point set (Corollary~\ref{cor:perfect})
+ & Known: it follows from \cite[Prop.~4.16]{NS}, and \cite{Sa} gives the parity proof.\\
+\addlinespace
+$f(4)=2$, $f(5)=f(6)=3$, also for $\fgp$
+ & Known: \cite{NS} with \cite{EPD654}; \cite{Sa} for both variants. Re-verified here.\\
+\addlinespace
+$f(7)=4$ (Theorem~\ref{thm:f7})
+ & First established, as far as we know, in \cite{Iw} (29 November 2026), computer-assisted. Here: an independent
+ computer-assisted proof with different software, re-derived by a second program. We could not consult
+ \cite{EF97,Fi02}, which study closely related questions.\\
+\addlinespace
+$f(8)=\fgp(8)=4$, $\fgp(7)=4$ (Proposition~\ref{prop:f8})
+ & Obtained by combining \cite[Prop.~4.18]{NS} (or $f(7)=4$) with an eight-point set of \cite{Sa}. We did not
+ find the combination stated; \cite{EPD654} and \cite{Iw} record $4\le f(8)\le5$.\\
+\addlinespace
+$f(10)\le 6$, $f(11)\le 7$
+ & Explicit sets. \cite{Iw} gives $f(n)\le 7$ for $9\le n\le 12$; so only $f(9)\le f(10)\le 6$ is an improvement.\\
+\addlinespace
+Two lines: $D(A)\ge(n+m)/2-O(n^{8/9})$ (Theorem~\ref{thm:A})
+ & For perpendicular lines, $D(A)\ge 3n/4-O(n^{11/12})$ is \cite[Thm.~2]{Iw}, by the same method. New here, as far
+ as we can tell: arbitrary pairs of lines, the dependence on $m$, the exponent $8/9$. A routine application of
+ \cite{RSdZ}.\\
+\addlinespace
+$k$ lines: $D(A)\ge n/3+2m/3-O(kn^{8/9})$ (Theorem~\ref{thm:B})
+ & New as far as we can tell, but see Remark~\ref{rem:SCline}: an estimate in \cite{SC} (unrefereed) would give
+ more.\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The statements of this note and their status.}\label{tab:status}
+\end{table}
+
+\subsection{Conventions}
+A \emph{class} of $x\in A$ is a maximal set of points of $A\setminus\{x\}$ at one common distance from $x$; thus
+$d_A(x)$ is the number of classes of $x$. We say that $A$ satisfies \Cthree\ if every class of every point has
+at most three elements, that is, if every circle centred at a point of $A$ contains at most three other points
+of $A$. No four concyclic points implies \Cthree. Several statements below need only \Cthree, the weakest of
+the hypotheses mentioned by Erd\H{o}s; we say so each time.
+
+Two facts are used repeatedly. First, a circle meets a line in at most two points. Second, $f$ and $\fgp$ are
+non-decreasing: if $|A|=n+1$ and $D(A)=f(n+1)$, deleting a point leaves a set of $n$ points with no four
+concyclic (and no three collinear, if $A$ had none) in which no point has gained a distance.
+
+\section{The trivial bound is never attained}
+
+\begin{observation}\label{obs:third}
+Let $A$ be a set of $n\ge2$ points satisfying \Cthree. Then $d_A(x)\ge n/3$ for some $x\in A$. In particular
+$f(n)\ge\lceil n/3\rceil$ for $n\ge 2$.
+\end{observation}
+
+For $n\not\equiv1\pmod3$ this is the trivial bound $\lceil (n-1)/3\rceil$; for $n\equiv 1\pmod 3$ it is larger
+by one. The hypothesis $n\ge2$ is needed ($d_A=0$ for a single point).
+
+The geometric input is classical.
+
+\begin{lemma}[middle neighbour]\label{lem:middle}
+Let $A\subset\R^2$ be finite with diameter $\Delta>0$, and let $x,a,b,c\in A$ with $a,b,c$ distinct and
+$|xa|=|xb|=|xc|=\Delta$. Then one of $a,b,c$, say $m$, has the property that $x$ is the only point of $A$ at
+distance $\Delta$ from $m$.
+\end{lemma}
+
+\begin{proof}
+Translate and scale so that $x=0$ and $\Delta=1$. Then $a,b,c$ are distinct unit vectors with pairwise distances
+at most $1$, so pairwise angles at most $\pi/3$; hence they lie in a sector of angle at most $\pi/3$, and one of
+them, say $b$, lies in the closed cone spanned by the other two. As $a,c$ are linearly independent and $b$ is
+parallel to neither, $b=\lambda a+\mu c$ with $\lambda,\mu>0$, and $1=|b|<\lambda+\mu$ by the strict triangle
+inequality. Let $z\in A$. From $|z-a|\le 1=|a|$ we get $\langle z,a\rangle\ge |z|^2/2$, and likewise
+$\langle z,c\rangle\ge|z|^2/2$. Therefore $\langle z,b\rangle\ge(\lambda+\mu)|z|^2/2$ and
+\[
+ |z-b|^2=|z|^2-2\langle z,b\rangle+1\le 1-(\lambda+\mu-1)|z|^2 ,
+\]
+which is less than $1$ unless $z=0$. So $m=b$ works.
+\end{proof}
+
+\begin{proof}[Proof of Observation~\ref{obs:third}]
+Let $\Delta$ be the diameter of $A$ and $|xy|=\Delta$. If a point $z$ has a class with at most two elements,
+then $n-1\le 2+3(d_A(z)-1)$, that is $d_A(z)\ge n/3$. So we may assume that the class of $x$ at distance
+$\Delta$, which contains $y$, has exactly three elements $a,b,c$. By Lemma~\ref{lem:middle} one of them has a
+class with a single element, and we are done.
+\end{proof}
+
+\begin{remark}[attribution]\label{rem:HP}
+Lemma~\ref{lem:middle} is the key step in the classical proof that the diameter of a planar $n$-point set
+occurs at most $n$ times (Hopf and Pannwitz \cite{HP34}; see also \cite{Er46} and \cite[Ch.~13]{PA}). With
+that theorem as a black box, the proof of Observation~\ref{obs:third} is three lines: if every point had
+$d_A<n/3$, every class of every point would have exactly three elements, so the graph of diameters would be
+$3$-regular on its $s$ vertices and have $3s/2>s$ edges. The same device was used to sharpen the rounding in
+Szemer\'edi's bound for sets with no three collinear points, for the \emph{total} number of distances, in the
+online report \cite{EPD1082} and by \'Agoston and Bhowmick \cite{AB}, who obtain $\lfloor n/3\rfloor+1$ there.
+The report \cite{EPD1082} remarks that in its setting the device does not improve the pinned bound; under
+\Cthree\ it does, because the bound $(n-1)/3$ then holds at every point.
+\end{remark}
+
+\begin{remark}[formal verification]
+\sloppy
+Observation~\ref{obs:third}, with the hypothesis ``no four concyclic'', is proved in Lean~4 against the
+definitions \file{NoFourConcyclic} and \file{distinctDistancesFrom} of \cite{FC}; the theorem is called
+\file{exists_card_div_three_le}, in the file \file{verify/lean/Erdos654ThirdFC.lean}. The proof follows the
+argument above; Lemma~\ref{lem:middle} is proved there through the vanishing of the Gram determinant of three
+plane vectors. The file compiles with no errors, and the theorem depends only on the axioms \file{propext},
+\file{Classical.choice}, \file{Quot.sound}. The file \file{verify/lean/Referee1.lean} adds the form
+$\lceil n/3\rceil\le d_A(x)$ and the case $n=7$ of Corollary~\ref{cor:perfect}.
+\end{remark}
+
+\begin{corollary}\label{cor:perfect}
+There is no set $A$ of $n=3k+1\ge 4$ points satisfying \Cthree\ in which every class of every point has exactly
+three elements. In particular there are no seven points in the plane, no four concyclic, each of which is the
+circumcentre of two disjoint triples of the other six.
+\end{corollary}
+
+\begin{proof}
+In such a set $d_A(x)=k<n/3$ for every $x$, contradicting Observation~\ref{obs:third}. For the last sentence:
+if $x$ is the circumcentre of two disjoint triples of the other six points, the two circles are distinct (else
+six points would be concyclic), so the classes of $x$ are these two triples.
+\end{proof}
+
+\begin{remark}[this corollary is known]\label{rem:parity}
+For $n=7$ the corollary follows from Nozaki and Shinohara \cite[Prop.~4.16]{NS}: a planar set in which every
+point sees at most two distances has at most five points. It is also proved in \cite{Sa} by the following parity
+argument, which we repeat because an earlier draft of ours omitted one case. For each distance $\delta$ let
+$G_\delta$ be the graph on $A$ joining the pairs at distance $\delta$. In a hypothetical $7$-point example every
+$G_\delta$ is $3$-regular on its support, so the support has an even number of vertices, $4$ or $6$. A
+$3$-regular graph on $4$ vertices is $K_4$, and \emph{there are no four pairwise equidistant points in the
+plane}; so every support has exactly $6$ vertices. Each point lies in the supports of exactly two of the graphs,
+so the supports have $14$ vertices in total, and $14$ is not a multiple of $6$. Without the remark on $K_4$ the
+argument is incomplete: two copies of $K_4$ sharing a vertex together with the $K_{3,3}$ between the remaining
+triples decompose $K_7$ in the required way.
+\end{remark}
+
+\begin{question}
+Is $f(n)\ge\lfloor n/3\rfloor+1$ for all $n\ge4$, as in \cite{AB} for the total number of distances of sets with
+no three collinear points? By Table~\ref{tab:small} this holds for $n\le 11$; the first case not covered by
+what is known is $n=12$.
+\end{question}
+
+\section{Small values}\label{sec:small}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+$n$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\
+\midrule
+$f(n)$ & 1 & 1 & 2 & 3 & 3 & 4 & 4 & $[4,6]$ & $[4,6]$ & $[4,7]$\\
+$\fgp(n)$ & 1 & 1 & 2 & 3 & 3 & 4 & 4 & & & \\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Small values. $[a,b]$ means $a\le f(n)\le b$.}\label{tab:small}
+\end{table}
+
+\subsection{Sources for the table}
+\emph{$n\le 6$.} $f(2)=f(3)=1$ (two points; an equilateral triangle). $f(4)\ge2$ because four points of the plane
+are not pairwise equidistant. $f(5)\ge 3$ follows from \cite[Prop.~4.16]{NS}: a five-point planar set in which
+every point sees at most two distances is a regular pentagon, which is concyclic. This deduction, and the upper
+bounds $f(4)\le2$, $f(6)\le3$ by explicit sets, are in the report \cite{EPD654}; \cite{Sa} gives the same values
+and also $\fgp(4)=2$, $\fgp(5)=\fgp(6)=3$. Our computation reproves $f(5)\ge3$ (Section~\ref{ss:results}).
+
+\emph{$n=7$.} $f(7)\le 4$ is in \cite{EPD654}, and $\fgp(7)\le4$ in \cite{Sa}. The lower bound $f(7)\ge4$ is
+Theorem~\ref{thm:f7}.
+
+\emph{$n=8$.} Proposition~\ref{prop:f8}.
+
+\emph{$n=9,10,11$.} The lower bound is $f(n)\ge f(8)=4$. The upper bounds come from the sets X10 and X11 of
+Section~\ref{ss:sets}; $f(11)\le7$ also follows from $f(12)\le 7$ \cite{Iw}.
+
+\begin{theorem}[Iwama, Claude Opus~5.5, Gemini Neon \cite{Iw}]\label{thm:f7}
+$f(7)=4$. Equivalently: every set of seven points in the plane with no four concyclic points has a point with
+at least four distinct distances to the others.
+\end{theorem}
+
+We give an independent computer-assisted proof of the lower bound in
+Sections~\ref{ss:patterns}--\ref{ss:results}.
+
+\begin{proposition}\label{prop:f8}
+$f(8)=\fgp(8)=4$ and $\fgp(7)=4$.
+\end{proposition}
+
+\begin{proof}
+Lower bounds: $\fgp(8)\ge f(8)\ge f(7)=4$ and $\fgp(7)\ge f(7)$. (For $f(8)\ge4$ one can avoid
+Theorem~\ref{thm:f7}: by \cite[Prop.~4.18]{NS}, which rests on \cite{EF97,Fi02}, every eight-point planar set in
+which each point sees at most three distances is similar to Harborth's configuration $H_8$, a square with an
+equilateral triangle erected on each side, and the square is concyclic. This deduction is in \cite{EPD654}.)
+Upper bounds: the eight points L8 of Section~\ref{ss:sets}, taken from \cite{Sa}, have no three collinear, no
+four concyclic, and $D=4$; so has L8 with one point removed.
+\end{proof}
+
+\subsection{Explicit point sets}\label{ss:sets}
+All sets below are listed, in exact coordinates, in \file{data/point_sets.json}. They are verified in exact
+arithmetic by two independently written programs, one of each of the first two instances; the sets added when
+this note was written (E6, E7, L8) are verified by the second of these programs only, and L8 also by a separate
+computation in integers (Section~\ref{ss:recheck}). The list of the numbers
+$d_A(x)$ is given in brackets.
+\begin{description}[leftmargin=1.5em,style=sameline]
+\item[T4] the vertices and the centre of an equilateral triangle [2,2,2,1]; general position.
+\item[X6] $(0,\pm1)$, $(0,\pm3)$, $(\pm\sqrt{27},0)$ [3,3,3,3,3,3]. X5 is X6 without one point, and X7 is
+ X6 together with the origin [4,4,4,4,4,4,3]. The sets of \cite{EPD654} are the analogues with
+ $(\pm1,0)$, $(\pm3,0)$, $(0,\pm\sqrt7)$; they are checked too, under the names E6 and E7.
+\item[G6] the vertices of a unit equilateral triangle, $(0,0)$, $(1,0)$, $(\frac12,\frac{\sqrt3}2)$, and their
+ translates by $(\frac35,\frac45)$ [3,3,3,3,3,3]; general position. G5 is G6 without one point.
+\item[G7] $(0,0)$, $(1,0)$, $(0,1)$, $(\frac12,-\frac{\sqrt7}2)$, $(-1-\frac{\sqrt7}2,\frac12)$,
+ $(-\frac12,-1-\frac{\sqrt7}2)$, $(\frac{3+\sqrt7}4,-\frac{1+\sqrt7}4)$; general position, $D=4$.
+\item[L8] {\rm(from \cite{Sa})} the points $a+b\omega$, $\omega=e^{i\pi/3}$, with $(a,b)$ one of $(0,0)$, $(-1,0)$,
+ $(-1,1)$, $(1,-3)$, $(2,-3)$, $(3,-1)$, $(-2,-2)$, $(2,-4)$ [3,4,4,3,4,4,4,4]; general position. Here
+ $|a+b\omega|^2=a^2+ab+b^2$, so everything can be checked in integers.
+\item[X10] $(\pm1,0)$, $(\pm2,0)$, $(\pm3,0)$, $(0,\pm4)$, $(0,\pm5)$; every point sees $6$ distances.
+ X11 is X10 together with the origin, $D=7$.
+\end{description}
+
+\subsection{Patterns and certificates}\label{ss:patterns}
+We now describe the proof of $f(7)\ge4$. Fix $m\ge3$ and write $E_m$ for the set of the $\binom m2$ pairs
+$\{i,j\}\subset\{1,\dots,m\}$.
+
+\begin{definition}
+A \emph{pattern} on $m$ points is a partition $\pi$ of $E_m$; its blocks are called classes. The pattern of an
+$m$-tuple $(p_1,\dots,p_m)$ of distinct points of $\R^2$ is the partition in which $\{i,j\}$ and $\{k,l\}$ lie
+in the same class if and only if $|p_ip_j|=|p_kp_l|$. A \emph{realisation} of $\pi$ is an $m$-tuple of distinct
+points whose pattern is exactly $\pi$. Two patterns are isomorphic if a permutation of $\{1,\dots,m\}$ carries
+one to the other. For $W\subset\{1,\dots,m\}$ the sub-pattern $\pi|_W$ is the partition induced on the pairs
+inside $W$.
+\end{definition}
+
+Note that a pattern records \emph{all} equalities and inequalities between distances, and nothing else; in
+particular, whether three of the points are collinear is not part of the data. For an integer $k$ let \textup{(V$_k$)} be the
+following condition on a pattern: \emph{at every $i$, the pairs containing $i$ meet at most $k$ classes, and no
+class contains four pairs through $i$.}
+
+\begin{lemma}\label{lem:hered}
+Let $A$ have no four concyclic points and $D(A)\le k$. For every tuple of $m$ distinct points of $A$, the
+pattern satisfies \textup{(V$_k$)} and has a realisation with no four concyclic points (the tuple itself). Both
+properties pass to sub-patterns.
+\end{lemma}
+
+\begin{proof}
+At most $k$ distances occur at a point of $A$, and four points at the same distance from a point of $A$ lie on a
+circle centred at it.
+\end{proof}
+
+Let $\pi$ be a pattern on $m\ge4$ points with classes $c_0,c_1,\dots,c_r$, where $c_0$ is the class of
+$\{1,2\}$. Take unknowns $t_c$, one for each class, with $t_{c_0}=1$; write $t_{ij}$ for the unknown of the
+class of $\{i,j\}$ and $t_{ii}=0$. Let $G=(t_{1i}+t_{1j}-t_{ij})_{2\le i,j\le m}$, and let $I_\pi$ be the ideal
+of $\Q[t_{c_1},\dots,t_{c_r},z]$ generated by all $3\times3$ minors of $G$ together with
+\[
+ 1-z\prod_{c\ne c_0}t_c\prod_{c<c'}(t_c-t_{c'}) .
+\]
+For a four-element set $Q$ let $\Delta_Q=\det(t_{ij})_{i,j\in Q}$, and for a three-element set $T$ with squared
+sides $a,b,c$ let $H_T=2(ab+bc+ca)-(a^2+b^2+c^2)$.
+
+\begin{definition}\label{def:cert}
+A \emph{certificate of type C1} for $\pi$ is the assertion $1\in I_\pi$. A \emph{certificate of type C2} for
+$\pi$ consists of sets $T\subset Q\subset\{1,\dots,m\}$ with $|T|=3$, $|Q|=4$ and the assertions
+\[
+ 1\in I_\pi+(1-w\,\Delta_Q)\quad\text{(or $\Delta_Q=0$ as a polynomial)},\qquad H_T\ne0\ \text{ and }\ 1\in I_\pi+(H_T).
+\]
+\end{definition}
+
+A certificate is thus a pattern, a type, and for C2 the two sets $Q,T$; it is checked by recomputing a Gr\"obner
+basis. No cofactors witnessing the ideal memberships are stored.
+
+\begin{lemma}[soundness]\label{lem:sound}
+A pattern with a certificate of type C1 has no realisation. In every realisation of a pattern with a certificate
+of type C2, the four points indexed by $Q$ lie on a circle.
+\end{lemma}
+
+\begin{proof}
+Let $(p_i)$ be a realisation of $\pi$. Scale it so that $|p_1p_2|=1$; this is possible because $p_1\ne p_2$.
+Let $t_c$ be the common squared distance of the pairs in $c$. Then $t_c\ne0$ because the points are distinct,
+$t_c\ne t_{c'}$ for $c\ne c'$ because the pattern is exact, and $G$ is twice the Gram matrix of the plane
+vectors $p_i-p_1$, so it has rank at most $2$ and all its $3\times3$ minors vanish. With
+$z=(\prod t_c\prod(t_c-t_{c'}))^{-1}$ we obtain a real common zero of the generators of $I_\pi$; hence
+$1\notin I_\pi$. This proves the first statement.
+
+For the second, at this zero $\Delta_Q$ vanishes, for otherwise $w=1/\Delta_Q$ would give a zero of
+$I_\pi+(1-w\Delta_Q)$; and $H_T$ does not vanish, for otherwise we would have a zero of $I_\pi+(H_T)$. For
+points $p_i=(x_i,y_i)$ of the plane one has the polynomial identities
+\begin{equation}\label{eq:ids}
+ \det\bigl(|p_i-p_j|^2\bigr)_{i,j\in Q}=-4\det\bigl(|p_i|^2,\ x_i,\ y_i,\ 1\bigr)_{i\in Q}^{\,2},\qquad
+ H_T=4\det\bigl(x_i,\ y_i,\ 1\bigr)_{i\in T}^{\,2}.
+\end{equation}
+So there are real numbers $(\alpha,\beta,\gamma,\delta)\ne0$ with $\alpha|p_i|^2+\beta x_i+\gamma y_i+\delta=0$
+for $i\in Q$, and the three points indexed by $T$ are not collinear. Hence $\alpha\ne0$, and the four distinct
+points lie on a circle.
+\end{proof}
+
+\begin{remark}[degenerate cases]\label{rem:degenerate}
+(1) Realisations may contain collinear triples, or be entirely collinear; nothing above excludes them, since
+the Gram matrix of collinear points still has rank at most $2$. (2) Coincident points are excluded through
+$t_c\ne0$; this is legitimate because the points of $A$ are distinct. (3) The inequalities $t_c\ne t_{c'}$ are
+legitimate because the pattern of a tuple records exactly which distances are equal. (4) $\Delta_Q$ vanishes
+also when the four points are collinear; but then $H_T=0$ for every $T\subset Q$, so a certificate of type C2
+can never be the result of a collinear quadruple. (5) The certificates are statements about complex zeros;
+they are used only to exclude, and a pattern for which no certificate is found is never excluded.
+\end{remark}
+
+\subsection{The enumeration}\label{ss:enum}
+Let $\mathcal R$ be a set of patterns, each with a certificate, closed under isomorphism. For $m\ge3$ let
+$\mathcal L_m=\mathcal L_m(k,\mathcal R)$ be the set of isomorphism classes of patterns on $m$ points that satisfy
+\textup{(V$_k$)} and have no sub-pattern isomorphic to a member of $\mathcal R$.
+
+\begin{lemma}\label{lem:levels}
+If $\mathcal L_n(k,\mathcal R)=\emptyset$, then there is no set of $n$ points with no four concyclic points and
+$D\le k$. Moreover every member of $\mathcal L_{m+1}$ restricts, on each $m$ of its points, to a member of
+$\mathcal L_m$.
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{lem:hered} and~\ref{lem:sound} the pattern of such a set would belong to $\mathcal L_n$. The
+second statement holds because both defining conditions pass to sub-patterns.
+\end{proof}
+
+Consequently $\mathcal L_{m+1}$ is obtained from $\mathcal L_m$ by one-point extensions: take a representative
+of each class in $\mathcal L_m$, assign to each of the $m$ new pairs $\{i,m+1\}$ either an existing class or a
+new one (new classes being numbered in order of appearance) in all ways compatible with \textup{(V$_k$)}, and
+discard the extensions having a sub-pattern in $\mathcal R$; only sub-patterns containing the new point need to
+be tested. $\mathcal L_3$ consists of the three patterns on three points.
+
+\subsection{Results}\label{ss:results}
+The set $\mathcal R$ used consists of the isomorphism classes of $382$ patterns: $3$ on four points, $157$ on
+five, $222$ on six; $353$ certificates are of type C1 and $29$ of type C2. They are listed in
+\file{data/cegar_n6_k3.json}. How they were found (a SAT-guided search, \file{verify/author/cegar.py}) is
+irrelevant for the proof.
+
+\begin{proposition}\label{prop:levels}
+With this $\mathcal R$ and $k=3$:
+$|\mathcal L_3|=3$, $|\mathcal L_4|=22$, $|\mathcal L_5|=182$, $|\mathcal L_6|=8$, $|\mathcal L_7|=0$.
+The numbers of extensions examined at the four steps are $129$, $3239$, $39444$, $686$.
+\end{proposition}
+
+By Lemma~\ref{lem:levels} this proves $f(7)\ge4$. The same procedure with $k=2$ and the ten patterns of
+\file{data/cegar_n5_k2.json} (two on four points: four pairwise equidistant points, type C1, and the square,
+type C2; eight on five points) gives $|\mathcal L_4|=6$, $|\mathcal L_5|=0$, which reproves $f(5)\ge3$. The
+five-point pattern with a certificate of type C2 is that of the regular pentagon, in accordance with \cite{NS}.
+
+The proof was obtained and checked in several independent ways.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{First instance (``author'').} Patterns satisfying (V$_3$) on $6$ and on $7$ points were encoded as a
+SAT problem whose variables say that two pairs have equal length; each refuted pattern is forbidden on all
+injections. The instance for $7$ points with the $382$ refuted patterns is unsatisfiable according to CaDiCaL
+and to Glucose. No proof logs were kept. Certificates were computed with FLINT (python-flint) and recomputed
+with SymPy.
+\item \emph{Second instance (``referee''), same certificates.} The level-by-level generation of
+Section~\ref{ss:enum}, written independently and using no SAT solver, gives Proposition~\ref{prop:levels}. The
+eight members of $\mathcal L_6$ coincide with the eight six-point patterns left by (a).
+\item \emph{Second instance, from scratch.} The same generation, but with no list $\mathcal R$ given: each
+candidate pattern all of whose proper sub-patterns survive is handed to an independent certificate search in
+Cartesian coordinates ($p_1=(0,0)$, $p_2=(1,0)$; generators $|p_i-p_j|^2-t_c$ and the same saturation; for C2,
+the two determinants of \eqref{eq:ids} in place of $\Delta_Q$, $H_T$). A candidate for which no certificate is
+found, or the search times out, is kept. Result: $25$, $339$, $230$, $0$ candidates on $4,5,6,7$ points, of
+which $22$, $176$, $8$, $0$ survive; the eight survivors on six points are again the same.
+\item All $382$ certificates were recomputed in both formulations (Gram minors and Cartesian coordinates) with
+both Gr\"obner engines; all are confirmed.
+\end{enumerate}
+
+\begin{remark}[comparison with \cite{Iw}]
+The proof in \cite{Iw} is organised differently: it uses Singular and Cartesian coordinates, does not use
+concyclicity when filtering six-point patterns, and is left with $48$ six-point patterns and two seven-point
+extensions, one refuted directly and the other, the pattern of the regular heptagon, shown to be concyclic. Our
+filter uses certificates of type C2 on sub-patterns and leaves $8$ six-point patterns, none of which extends.
+We have not run the code of \cite{Iw}. The two computations share no code and reach the same conclusion.
+\end{remark}
+
+\begin{remark}[the eight six-point patterns]
+The eight members of $\mathcal L_6$ are listed in \file{data/cegar_n6_k3.json}. The patterns of the sets X6, E6
+and G6 are three of them (checked in exact arithmetic by \file{verify/extra/compare_survivors.py}). For three
+others the search programs report floating-point realisations, which we did not verify exactly; for the
+remaining two we found neither a certificate nor a realisation. None of this is needed for
+Theorem~\ref{thm:f7}, which only uses that $\mathcal L_7$ is empty.
+\end{remark}
+
+\subsection{What is trusted, and how to re-check}\label{ss:recheck}
+The proof of $f(7)\ge4$ is not formalised. It relies on: the two Gr\"obner basis implementations (FLINT's
+Buchberger algorithm for integer polynomials, through python-flint~0.9.0, and SymPy~1.14.0), which agree on
+every certificate; and the correctness of a few short Python programs. The search exists in two independently written
+versions (the first instance's SAT encoding and the second instance's generator), which agree on the eight
+six-point survivors and on the absence of seven-point patterns; the from-scratch run uses the second
+instance's generator together with its own certificate search. From the repository root,
+\begin{center}
+\texttt{python verify\_all.py}
+\end{center}
+re-checks, in about two minutes: all point sets of Section~\ref{ss:sets}; the identities \eqref{eq:ids} and those
+of Section~\ref{sec:two}; all $382$ certificates in both formulations; Proposition~\ref{prop:levels} and its
+analogue for $k=2$; the from-scratch derivation for $n=5$; and the agreement of the three lists of six-point
+survivors. With \texttt{--full} it also runs the from-scratch derivation for $n=7$, the SymPy recomputation in
+Cartesian coordinates, the SAT instances and the second instance's experiments on two-line sets (about
+fifteen minutes more). Details are in \file{README.md}.
+
+\section{Sets on two lines}\label{sec:two}
+
+\begin{lemma}[line lemma]\label{lem:line}
+Let $A$ be a set of $n$ points, $L$ a line with a chosen orientation, $P=A\cap L$ and $x\in P$. Let $r(x)$ be
+the number of points of $P$ after $x$, let
+\[
+ M(x)=\bigl|\{(p',q)\in (P\setminus\{x\})\times(A\setminus L) : |xp'|=|xq|\}\bigr| ,
+\]
+and let $\tau$ be the largest number of points of $A\setminus L$ on a circle centred at $x$ (with $\tau=1$ if
+$A\subset L$). Then
+\[
+ d_A(x)\ \ge\ |P|-1-r(x)+\frac{n-|P|-M(x)}{\tau}.
+\]
+Here $\tau\le3$ if $A$ satisfies \Cthree, and $\tau\le2$ if $A\setminus L$ lies on a line.
+\end{lemma}
+
+\begin{proof}
+A class $K$ of $x$ meets $P$ in at most two points, and if in two, they are symmetric about $x$, so one of them
+comes after $x$; different classes give different such points. Hence at most $r(x)$ classes contain two points
+of $P$, and at least $|P|-1-r(x)$ classes meet $P$. A point $q\in A\setminus L$ lying in a class that meets $P$
+gives a pair $(p',q)$ counted by $M(x)$, and different $q$ give different pairs; so at most $M(x)$ points of
+$A\setminus L$ lie in classes meeting $P$. The remaining points of $A\setminus L$, at least $n-|P|-M(x)$ of
+them, lie in classes disjoint from $P$, each of which has at most $\tau$ elements.
+\end{proof}
+
+We quote the theorem of Raz, Sharir and de Zeeuw that will bound $\sum_x M(x)$.
+
+\begin{theorem}[{\cite[Theorems 1.1 and 1.2]{RSdZ}}]\label{thm:RSdZ}
+Let $F\in\C[x,y,z]$ be irreducible of degree $d$, with none of $\partial F/\partial x$, $\partial F/\partial y$,
+$\partial F/\partial z$ identically zero. Then one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*$^*$)},start=1]
+\item For all finite $X,Y,Z\subset\C$,
+\[
+ |Z(F)\cap(X\times Y\times Z)|=O\Bigl(d^{13/2}|X|^{1/2}|Y|^{2/3}|Z|^{2/3}+d^{17/2}|X|^{1/2}\bigl(|X|^{1/2}+|Y|+|Z|\bigr)\Bigr),
+\]
+and the same with the roles of $X,Y,Z$ permuted.
+\end{enumerate}
+\begin{enumerate}[label=\textup{(\roman*)},start=2]
+\item There is a one-dimensional subvariety $Z_0\subset Z(F)$ such that for every $v\in Z(F)\setminus Z_0$ there
+are open sets $D_1,D_2,D_3\subset\C$ and injective analytic functions $\varphi_i\colon D_i\to\C$ with analytic
+inverses such that $v\in D_1\times D_2\times D_3$ and, for all $(x,y,z)\in D_1\times D_2\times D_3$,
+\[
+ (x,y,z)\in Z(F)\iff \varphi_1(x)+\varphi_2(y)+\varphi_3(z)=0 .
+\]
+\end{enumerate}
+The implied constant in \textup{(i$^*$)} is absolute.
+\end{theorem}
+
+For a real number $\gamma$ with $|\gamma|<1$, and for a real number $h\ne0$, define
+\[
+ F_\gamma(p,p',q)=p'^2-2pp'-q^2+2\gamma pq,\qquad G_h(p,p',q)=(p'-p)^2-(q-p)^2-h^2 .
+\]
+Their meaning is this. If $L_1,L_2$ are lines through the origin with unit direction vectors $e_1,e_2$ and
+$\langle e_1,e_2\rangle=\gamma$, then for $x=pe_1$, $p'e_1\in L_1$ and $qe_2\in L_2$,
+\begin{equation}\label{eq:F}
+ |x-p'e_1|^2-|x-qe_2|^2=F_\gamma(p,p',q).
+\end{equation}
+If $L_1=\{y=0\}$ and $L_2=\{y=h\}$, then for $x=(p,0)$, $(p',0)$ and $(q,h)$,
+\begin{equation}\label{eq:G}
+ |x-(p',0)|^2-|x-(q,h)|^2=G_h(p,p',q),
+\end{equation}
+and the same holds with the two lines exchanged.
+
+\begin{lemma}\label{lem:special}
+For $|\gamma|<1$ and for $h\ne0$ the polynomials $F_\gamma$ and $G_h$ satisfy the hypotheses of
+Theorem~\ref{thm:RSdZ} with $d=2$, and do not satisfy \textup{(ii)}. Hence there is an absolute constant $C_0$
+such that for $F\in\{F_\gamma,G_h\}$, every $N\ge1$ and all sets $X,Y,Z\subset\R$ with at most $N$ elements each,
+\[
+ |Z(F)\cap(X\times Y\times Z)|\le C_0\,|X|^{1/2}N^{4/3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $F=c_0(p',q)-2p\,c_1(p',q)$, where $(c_0,c_1)=(p'^2-q^2,\ p'-\gamma q)$ for $F_\gamma$ and
+$(c_0,c_1)=(p'^2-q^2-h^2,\ p'-q)$ for $G_h$. The polynomial $c_1$ is linear and does not divide $c_0$: the
+remainder of $c_0$ on division by $c_1$ is $(\gamma^2-1)q^2$, respectively $-h^2$. A polynomial of degree one
+in $p$ whose two coefficients are coprime is irreducible; so $F$ is irreducible over $\C$. Its partial
+derivatives are $-2c_1$, $2(p'-p)$, and $-2(q-\gamma p)$ respectively $-2(q-p)$; none is identically zero.
+
+Suppose that $F$ satisfies (ii). The set $Z(F)\cap\{c_1=0\}$ is contained in a line (it is the line $p'=q=0$
+for $F_\gamma$ and is empty for $G_h$), so we may choose $v=(v_1,v_2,v_3)\in Z(F)\setminus Z_0$ with
+$c_1(v_2,v_3)\ne0$. Near $v$ the surface $Z(F)$ is the graph of
+\[
+ f(p',q)=\frac{c_0(p',q)}{2c_1(p',q)} .
+\]
+Choose open discs $U_2\ni v_2$, $U_3\ni v_3$ inside $D_2$, $D_3$ on which $c_1\ne0$ and $f(U_2\times U_3)\subset
+D_1$. Then $\varphi_1(f(s,t))+\varphi_2(s)+\varphi_3(t)=0$ on $U_2\times U_3$, and differentiation gives
+$\varphi_1'(f)f_s=-\varphi_2'(s)$ and $\varphi_1'(f)f_t=-\varphi_3'(t)$. An injective analytic function has a
+nowhere vanishing derivative. Hence $f_t\ne0$ on $U_2\times U_3$ and
+\[
+ \frac{f_s}{f_t}(s,t)=\frac{\varphi_2'(s)}{\varphi_3'(t)} .
+\]
+A direct computation gives $f_s/f_t=N/D$ with
+\[
+ N=s^2-2\gamma st+t^2,\quad D=\gamma s^2-2st+\gamma t^2\qquad\text{for }F_\gamma,
+\]
+\[
+ N=(s-t)^2+h^2,\quad D=(s-t)^2-h^2\qquad\text{for }G_h .
+\]
+Since $N/D$ is the quotient of a function of $s$ by a function of $t$ on $U_2\times U_3$, the polynomial
+\[
+ E(s,t,s',t')=N(s,t)N(s',t')D(s,t')D(s',t)-N(s,t')N(s',t)D(s,t)D(s',t')
+\]
+vanishes on the open set $U_2\times U_3\times U_2\times U_3$, hence identically. But
+\[
+ E(1,1,2,2)=-144(1-\gamma)^3(1+\gamma)\ \text{ for }F_\gamma,\qquad E(0,0,2h,2h)=-16h^8\ \text{ for }G_h ,
+\]
+which are not zero. So (ii) fails and (i$^*$) holds. With $d=2$ and $|X|,|Y|,|Z|\le N$ we have
+$|X|^{1/2}|Y|^{2/3}|Z|^{2/3}\le|X|^{1/2}N^{4/3}$ and $|X|^{1/2}(|X|^{1/2}+|Y|+|Z|)\le3|X|^{1/2}N\le 3|X|^{1/2}N^{4/3}$,
+so the bound in (i$^*$) is at most a constant times $|X|^{1/2}N^{4/3}$.
+\end{proof}
+
+The displayed formulas \eqref{eq:F}, \eqref{eq:G}, $N$, $D$ and the two values of $E$ are checked symbolically
+by \file{verify/extra/check_note_identities.py}; the two instances verified the failure of (ii) by a different
+computation, the mixed derivative $\partial_s\partial_t\log(f_s/f_t)$ (\file{verify/author/check_special.py},
+\file{verify/referee/scripts/ref_special.py}).
+
+\begin{theorem}\label{thm:A}
+There is an absolute constant $C$ with the following property. Let $A$ be a set of $n$ points contained in the
+union of two distinct lines $L_1,L_2$, and let $m=\max(|A\cap L_1|,|A\cap L_2|)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $L_1$ and $L_2$ intersect, then $D(A)\ge\dfrac{n+m}{2}-Cn^{8/9}$. In particular
+$D(A)\ge\dfrac34n-Cn^{8/9}$.
+\item If $L_1$ and $L_2$ are parallel, then $D(A)\ge n-Cn^{8/9}$.
+\end{enumerate}
+No hypothesis on concyclic points is needed.
+\end{theorem}
+
+\begin{proof}
+Let $a=\lceil n^{8/9}\rceil$, so that $n^{4/3}a^{-1/2}\le n^{8/9}$. Since $D(A)\ge0$, the statements are trivial
+for $n\le n_0$ once $C\ge n_0^{1/9}$; so we assume $n$ so large that $a\le n/2$.
+
+(a) Let $L_1$ carry $m\ge n/2$ points, put $P=A\cap L_1$ and $Q=A\setminus L_1\subset L_2$, and use coordinates
+$p$ on $L_1$ and $q$ on $L_2$ as in \eqref{eq:F}, with origin the common point of the lines. Let $X$ be the set
+of the $a$ points of $P$ with the largest coordinates; then $r(x)\le a-1$ for $x\in X$. By \eqref{eq:F}, a pair
+$(p',q)$ is counted by $M(x)$ exactly when $F_\gamma(p,p',q)=0$, where $p$ is the coordinate of $x$; note that
+$p'=p$ never gives a zero, because $F_\gamma(p,p,q)=-|x-qe_2|^2\neq0$ for $qe_2\notin L_1$. Hence, by
+Lemma~\ref{lem:special} applied to the coordinate sets of $X$, $P$, $Q$,
+\[
+ \sum_{x\in X}M(x)=|Z(F_\gamma)\cap(X\times P\times Q)|\le C_0a^{1/2}n^{4/3},
+\]
+and some $x\in X$ has $M(x)\le C_0n^{4/3}a^{-1/2}\le C_0n^{8/9}$. Lemma~\ref{lem:line} with $\tau\le2$ gives
+\[
+ d_A(x)\ge m-1-(a-1)+\frac{n-m-M(x)}2\ \ge\ \frac{n+m}2-a-\frac{C_0}{2}n^{8/9}.
+\]
+
+(b) Let $L_1=\{y=0\}$, $L_2=\{y=h\}$. Order $A$ by first coordinate, breaking ties arbitrarily, and let $X$ be
+the set of the last $a$ points. Fix $x\in X$, say $x\in L_i$, and let $P=A\cap L_i$, $Q=A\setminus L_i$. A class
+of $x$ meets each of $P$, $Q$ in at most two points; if it meets $P$ in two points they are symmetric about $x$,
+and if it meets $Q$ in two points they are symmetric about the foot of $x$ on the other line. In both cases one
+of the two points has a larger first coordinate than $x$, and different (class, line) pairs give different such
+points. Hence the number $s$ of such pairs is at most $a-1$. The number of classes meeting $P$ plus the number
+of classes meeting $Q$ is $(|P|-1)+|Q|-s$, and the number of classes meeting both is at most $M(x)$, defined as
+in Lemma~\ref{lem:line}. Therefore $d_A(x)\ge n-a-M(x)$. By \eqref{eq:G} and Lemma~\ref{lem:special}, applied
+once for the points of $X$ on each line,
+$\sum_{x\in X}M(x)\le 2C_0a^{1/2}n^{4/3}$, so some $x\in X$ has $M(x)\le2C_0n^{8/9}$.
+\end{proof}
+
+\begin{corollary}\label{cor:mirror}
+Let $A$ be a set of $n$ points \emph{with no four concyclic points} that is symmetric under the reflection in a
+line $\ell$. Then $A$ lies on $\ell$ and one line perpendicular to $\ell$, and $D(A)\ge\frac34n-Cn^{8/9}$.
+\end{corollary}
+
+\begin{proof}
+Let $\sigma$ be the reflection, and let $a,b\in A\setminus\ell$ be such that the line $ab$ is not perpendicular
+to $\ell$. Then $a,\sigma a,b,\sigma b$ are four distinct points. The perpendicular bisector of $ab$ is not
+parallel to $\ell$, so it meets $\ell$ in a point $c$, and $|c\,\sigma a|=|ca|=|cb|=|c\,\sigma b|$: four
+concyclic points, a contradiction. Hence all points of $A\setminus\ell$ lie on one line perpendicular to $\ell$,
+and Theorem~\ref{thm:A}(a) applies.
+\end{proof}
+
+The hypothesis is essential in Corollary~\ref{cor:mirror}: the vertices of a regular $n$-gon form a
+mirror-symmetric set with $D=\lfloor n/2\rfloor$.
+
+\begin{remark}[sharpness]\label{rem:sharp}
+Let $S,T$ be finite sets of positive reals with $|S|\ge|T|$ and $A=\{(\pm s,0)\}_{s\in S}\cup\{(0,\pm t)\}_{t\in
+T}$. A point on the first axis sees at most $2|S|-1$ distances on its own axis and at most $|T|$ on the other,
+since $(0,t)$ and $(0,-t)$ are equidistant from it; a point on the second axis sees at most $2|T|-1+|S|$. So
+$D(A)\le 2|S|+|T|-1=(n+m)/2-1$. With $S$ consisting of powers of $2$ and $T$ of powers of $3$ such a set has no
+four concyclic points \cite{Fe26}. Thus Theorem~\ref{thm:A}(a) is sharp up to the error term for every ratio
+$m/n$, and among $n$-point sets on two lines, with or without the condition on circles, the minimum of $D$ is
+$\frac34n-O(n^{8/9})$. For $n=4m'\ge20$ the minimum over two-line sets with no four concyclic points is at most
+$\frac34n-2$ by the two-axis sets of \cite{Iw}. All these examples use perpendicular lines. For a fixed pair of
+intersecting lines that are not perpendicular we do not know whether $(n+m)/2$ can be approached; the mirror
+pairs are not available, and in the second instance's experiments with arithmetic progressions on two lines
+at $60^\circ$ the value of $D(A)$ was about $0.87n$.
+\end{remark}
+
+\begin{remark}[relation to earlier work]\label{rem:prior}
+For perpendicular lines, $D(A)\ge\frac34n-O(n^{11/12})$ is Theorem~2 of \cite{Iw}; the proof there has the same
+structure (the points with the largest coordinates on the richer line, the polynomial $F_0$, the balanced form
+of \cite{RSdZ}). Theorem~\ref{thm:A} extends this to all pairs of lines, makes the dependence on $m$ explicit,
+and improves the error term by using the unbalanced form of \cite{RSdZ}. Sharir, Sheffer and Solymosi
+\cite{SSS} and Pach and de Zeeuw \cite{PdZ} bound the number of distinct distances \emph{between} two point sets
+on two lines or curves; there parallel and perpendicular lines are exceptional. Here the relevant relation is
+between a distance along one line and a distance to the other line, and the polynomial is not exceptional for
+any pair of distinct lines.
+\end{remark}
+
+\section{Sets on $k$ lines}
+
+\begin{theorem}\label{thm:B}
+There is an absolute constant $C$ with the following property. Let $A$ be a set of $n$ points satisfying
+\Cthree\ (for instance, with no four concyclic points) and contained in the union of $k$ lines, and let $m$ be
+the largest number of points of $A$ on one of them. Then
+\[
+ D(A)\ \ge\ \frac n3+\frac{2m}3-Ckn^{8/9}\ \ge\ \Bigl(\frac13+\frac2{3k}\Bigr)n-Ckn^{8/9}.
+\]
+\end{theorem}
+
+In particular, for every fixed $k$ (and even for $k=o(n^{1/18})$), sets with no four concyclic points lying on
+$k$ lines satisfy the conclusion of question (ii), with $c=\frac{2}{3k}-o(1)$.
+
+\begin{proof}
+Let $a=\lceil n^{8/9}\rceil$. If $m<a$ the right-hand side is less than $(n-1)/3$ once $C\ge2$, and the trivial
+bound applies. Let $m\ge a$, let $L$ be a line with $|A\cap L|=m$, $P=A\cap L$, and assign each point of
+$A\setminus L$ to one of the other lines through it, which gives a partition $A\setminus L=Q_1\sqcup\dots\sqcup
+Q_{k-1}$ with $Q_j\subset L_j\ne L$. Let $X$ be the set of the $a$ points of $P$ with the largest coordinates on
+$L$. For $x\in X$ we have $M(x)=\sum_jM_j(x)$, where $M_j$ counts the pairs $(p',q)$ with $q\in Q_j$. For each
+$j$, the triples $(x,p',q)\in X\times P\times Q_j$ with $|xp'|=|xq|$ are the zeros of $F_\gamma$ (if $L_j$
+meets $L$; coordinates measured from the common point) or of $G_h$ (if $L_j$ is parallel to $L$) on the
+corresponding coordinate sets, exactly as in the proof of Theorem~\ref{thm:A}. By Lemma~\ref{lem:special},
+\[
+ \sum_{x\in X}M(x)\le (k-1)C_0a^{1/2}n^{4/3},
+\]
+so some $x\in X$ has $M(x)\le C_0kn^{8/9}$. Lemma~\ref{lem:line} with $\tau\le3$ gives
+\[
+ d_A(x)\ge m-1-(a-1)+\frac{n-m-M(x)}3=\frac n3+\frac{2m}3-a-\frac{M(x)}3 ,
+\]
+and $m\ge n/k$.
+\end{proof}
+
+\begin{remark}
+The proof uses only coincidences between a distance from $x$ along its own line and a distance from $x$ to
+another line. It does not need a classification of the special positions of three lines, which do occur for
+coincidences between distances to two \emph{other} lines (for instance two parallel lines perpendicular to the
+line of $x$; compare \cite[\S8]{Iw}). The price is the constant: the points off $L$ are only counted with weight
+$1/3$. For $k=2$ Theorem~\ref{thm:A} is stronger. Conjecture~1 of \cite{Iw} asserts that $D(A)\ge(\frac34-o(1))n$
+for sets on boundedly many lines; Theorem~\ref{thm:B} is a weaker statement in that direction.
+\end{remark}
+
+\begin{remark}[an estimate in \cite{SC} would give more]\label{rem:SCline}
+\sloppy
+In \cite{SC}, Appendix~A of the file \file{ARBITRARY-COLLINEARITIES.md} states, for an arbitrary set of $n$ points
+and an arbitrary line $L$, that the number $I_L$ of triples $(x,p',q)$ with $x,p'\in A\cap L$, $q\in A\setminus
+L$ and $|xp'|=|xq|$ is $O(n^{2-1/38})$, with an elementary proof; it deduces that a set with no four concyclic
+points and $\alpha n$ points on a line has average $d_A$ at least $(\frac13+\frac{\alpha^2}6-o(1))n$. This
+already contains the qualitative consequence of Theorem~\ref{thm:B} (a positive answer to (ii) for sets on
+boundedly many lines), under a weaker hypothesis. Moreover, since $\sum_{x\in X}M(x)\le I_L$ for every $X\subset
+A\cap L$, the estimate combined with Lemma~\ref{lem:line} would give $D(A)\ge\frac n3+\frac{2m}3-O(n^{1-1/76})$ for
+\emph{every} set satisfying \Cthree\ with $m$ points on a line, which is stronger than Theorem~\ref{thm:B}
+except for the size of the error term. We read the proof of the estimate once and found no gap, but we have not
+checked it with a referee's care, and it is not published; for this reason we keep the proof through the
+published theorem of \cite{RSdZ}.
+\end{remark}
+
+\section{Discussion}\label{sec:disc}
+
+\emph{This section contains no results. It records what was tried, what failed, and where the difficulty seems
+to lie. None of it was checked by the second instance unless stated.}
+
+\subsection*{The two-line mechanism stops at $3/4$}
+The constructions of \cite{Fe26,Iw} use the reflection of one line in the other: two points $(0,\pm t)$ are
+equidistant from every point of the perpendicular line. Theorem~\ref{thm:A} shows that nothing else can be gained
+on two lines: coincidences between a distance along a line and a distance to the other line are too rare to
+matter. By Corollary~\ref{cor:mirror}, a single mirror symmetry forces the two-line situation. The first
+instance also looked at three lines $H\perp V_1\parallel V_2$, where the relevant relation between a point of
+$H$ and points of $V_1,V_2$ is of the additive special form, at lines meeting at $60^\circ$, at pairs of parallel
+lines, at logarithmic spirals and at lattices, and found no configuration with $D(A)<(\frac34-c)n$; these were
+heuristic explorations and no statement is claimed. We do not know whether $f(n)=(\frac34-o(1))n$.
+
+\subsection*{What does not work for a lower bound}
+If $D(A)\le(\frac13+c)n$ then all but at most $6cn+2$ points of $A\setminus\{x\}$ lie in three-element classes
+of $x$, for every $x$; so $A$ determines at least $(1-6c)n^2-O(n)$ isosceles triangles (counted with a marked apex).
+Under \Cthree\ the number of such triangles is at most $n(n-1)$, so a proof of (ii) must separate $n^2$ from
+$(1-\varepsilon)n^2$; the general upper bound of Pach and Tardos \cite{PT02} for the number of isosceles
+triangles in an arbitrary planar set is a power of $n$ with exponent larger than $2$ and says nothing in this
+range. Observation~\ref{obs:third} only looks at the largest
+distance and gains one unit. Counting the classes that are extreme in the sense of farthest-point Voronoi
+diagrams constrains only the outermost classes. The approach of this note, lines, is confined to sets with
+many collinear points.
+
+\subsection*{General position}
+For sets with no three collinear and no four concyclic points, which is the setting of \cite{Er87}, the
+situation on the side of constructions is this: no family of sets with $D(A)\le(1-c)n$ seems to be known
+(Erd\H{o}s asks for one in \cite[(4), p.~168]{Er87}), the sets of \cite{Fe26,Iw} being unions of two lines apart
+from finitely many exceptions; \cite{Iw} gives sets of $15$ and $16$ points with no three collinear and $D=9$
+and $10$. The exact values $\fgp(n)$ for $n\le8$ in Table~\ref{tab:small}
+coincide with $f(n)$.
+
+\begin{remark}[the claimed proofs in \cite{SC}]\label{rem:SC}
+We describe what we read, at commit \texttt{f4dc8be}.
+
+\emph{No three collinear} (file \file{PROOF.md}, about four pages). The argument is by compactness. If the sum
+of the $d_A(x)$ is $(\frac13+o(1))n^2$, almost all classes are triples. A random triple of this kind, with its
+centre, is a random quadruple $(X;Y_1,Y_2,Y_3)$ any two coordinates of which are nearly independent and nearly
+uniform; for two of the $Y_i$ this uses that a perpendicular bisector contains at most two points of $A$. After
+rescaling one passes to a limit measure. Lifting to the paraboloid and normalising the covariance, an
+inequality between second moments forces the support of the limit into the critical set of a quartic, which is
+finite or a circle with its centre; the finite case is excluded by Lemma~\ref{lem:middle}. The constant
+$\eta$ is not effective. We read this argument step by step once and did not find a gap. If it is correct, it
+answers the question of \cite{Er87} in its original, general-position form, and improves Szemer\'edi's bound for
+the pinned count for sets with no three collinear points. A reading by an AI system is not a verification.
+
+\emph{No four concyclic} (file \file{ARBITRARY-COLLINEARITIES.md}, about $60$~kB on 4~December 2026, revised
+on 2~December). This is the statement that would settle question (ii) as posed in \#654. It is much longer; the
+difficulty is that a perpendicular bisector may now contain many points of $A$. We read only its Appendix~A
+(Remark~\ref{rem:SCline}). The authors of \cite{Iw} write that they checked its outline and did not verify one
+of its steps. We have no opinion on its correctness.
+
+Separately, Bhowmick \cite{Bh} announces that sets with no three collinear points determine more than
+$(\frac13+\frac1{4400})n$ distances \emph{in total}; we saw only the abstract. That is a different quantity
+from $D(A)$.
+\end{remark}
+
+\subsection*{Computations not completed}
+An attempt to decide $f(8)$ by the method of Section~\ref{sec:small}, with $k=4$, was stopped after $32$ minutes
+with $780$ unrefuted six-point patterns; it is superseded by Proposition~\ref{prop:f8}. A third derivation of
+the six-point classification starting from the five-point one was also stopped. Random numerical searches for
+sets of $8$ points with $D\le4$ found nothing, although such a set exists (L8), which shows how little such
+searches say.
+
+\section{Provenance and limitations}\label{sec:prov}
+
+\emph{Who did what.} Everything in this note and in the accompanying repository was produced by Claude
+Fable~5.2, a language model of Anthropic, running in the Claude Code command-line tool operated by the GitHub
+user \texttt{ukniusanqian-alt}. Three separate runs were involved. A first instance (``the author'') produced
+the statements, proofs, searches, certificates and the Lean file on 24~November 2026. A second instance (``the
+referee''), started independently with the first one's files and instructed to look for errors, re-derived the
+computational results with its own programs as described in Section~\ref{ss:results}, checked the Lean file,
+checked the quotation of \cite{RSdZ} against the paper, and required four corrections, all incorporated here:
+the parity argument of Remark~\ref{rem:parity} must use that the plane contains no four pairwise equidistant
+points; Corollary~\ref{cor:mirror} must state the hypothesis on circles; Theorem~\ref{thm:A} needs no such
+hypothesis; Observation~\ref{obs:third} needs $n\ge2$. A third instance carried out the literature check (24~November and 4~December 2026), wrote this note, and
+assembled the repository. In writing out the proofs it replaced the averaging over the two lines in the proof
+of Theorem~\ref{thm:A} by the choice of the richer line (which gives the term $m$), and the derivative test of
+Lemma~\ref{lem:special} by the polynomial identity for $E$; it added Proposition~\ref{prop:f8}, the sets E6,
+E7, L8, all comparisons with the work of others, and the three programs in \file{verify/extra}.
+
+\emph{Limitations.}
+\begin{itemize}[leftmargin=1.5em]
+\item No human mathematician has checked any part of this work. The ``referee'' is another run of the same
+model; its independence is that of a separate run with separately written programs, not that of a person.
+\item The referee instance reviewed the first instance's statements and proofs, not this text. The changes
+listed in the previous paragraph (in particular the form $(n+m)/2$ of Theorem~\ref{thm:A}, the proof of
+Lemma~\ref{lem:special} as written here, and Proposition~\ref{prop:f8}) were made afterwards and have been
+checked only by the instance that wrote them and by the programs in \file{verify/extra}.
+\item Only Observation~\ref{obs:third} is formalised (Lean~4). Theorem~\ref{thm:f7}, Proposition~\ref{prop:f8},
+Theorems~\ref{thm:A} and~\ref{thm:B} are not.
+\item Theorems~\ref{thm:A} and~\ref{thm:B} depend on Theorem~\ref{thm:RSdZ}, which is published \cite{RSdZ} and
+was not re-proved; only its statement was compared with the paper.
+\item The proof of $f(7)\ge4$ depends on Gr\"obner basis computations by two software systems and on short
+programs (Section~\ref{ss:recheck}); the certificates carry no independently checkable witnesses, and the SAT
+runs left no proof logs.
+\item The lower bound $f(8)\ge 4$ via \cite{NS} depends on \cite{EF97,Fi02}, of which we read only reviews; via
+Theorem~\ref{thm:f7} it does not.
+\item The literature check was made with what could be reached on 4~December 2026. We could not consult
+\cite{ErPa90}, \cite{Er97}, \cite{EF97}, \cite{Fi02} or the full text of \cite{Bh}. Unrefereed sources
+(\cite{Iw}, \cite{SC}, \cite{Sa}, \cite{EPD654}, \cite{EPD1082}) are cited for priority, not as verified
+mathematics, except where this note re-proves the statement in question.
+\item The claim that the results were obtained on 24~November 2026, before \cite{SC} and \cite{Iw} appeared,
+rests on file dates in a private working directory and cannot be verified by the reader.
+\end{itemize}
+
+\begin{thebibliography}{EPD1082}
+
+\bibitem[AB]{AB} P.~\'Agoston and K.~Bhowmick, \emph{A refinement of Szemer\'edi's distinct-distance bound for
+points in general position}, arXiv:2611.25148 (18 November 2026).
+
+\bibitem[Bh]{Bh} K.~Bhowmick, \emph{A linear improvement of Szemer\'edi's $n/3$ bound for distinct distances},
+HAL preprint hal-05864246 (November 2026). Abstract only seen.
+
+\bibitem[Bl]{Bl} T.~F.~Bloom, \emph{Erd\H{o}s Problem \#654}, \url{https://www.erdosproblems.com/654},
+accessed 4 December 2026.
+
+\bibitem[DB]{DB} \emph{erdosproblems}, community database of the Erd\H{o}s problems maintained on GitHub, file
+\file{data/problems.yaml}, entry \texttt{654} (status ``open'', last update 2025-08-31),
+\url{https://github.com/teorth/erdosproblems}, accessed 4 December 2026.
+
+\bibitem[EF97]{EF97} P.~Erd\H{o}s and P.~Fishburn, \emph{Distinct distances in finite planar sets}, Discrete
+Math.\ 175 (1997), 97--132. Review only seen.
+
+\bibitem[EPD654]{EPD654} Erd\H{o}s Problem a Day, \emph{Erd\H{o}s problem 654, wave w005}, online working report
+generated with an AI system, dated 28 July 2026, \url{https://erdosproblemaday.com/report/654}.
+
+\bibitem[EPD1082]{EPD1082} Erd\H{o}s Problem a Day, \emph{Erd\H{o}s problem \#1082, wave 8d}, online working
+report generated with an AI system, dated 28 July 2026, \url{https://erdosproblemaday.com/report/1082}.
+
+\bibitem[Er46]{Er46} P.~Erd\H{o}s, \emph{On sets of distances of $n$ points}, Amer.\ Math.\ Monthly 53 (1946),
+248--250.
+
+\bibitem[Er87]{Er87} P.~Erd\H{o}s, \emph{Some combinatorial and metric problems in geometry}, in: Intuitive
+geometry (Si\'ofok, 1985), Colloq.\ Math.\ Soc.\ J\'anos Bolyai 48, North-Holland, 1987, 167--177.
+
+\bibitem[Er97]{Er97} P.~Erd\H{o}s, \emph{Some of my favourite unsolved problems}, Math.\ Japon.\ 46 (1997),
+527--537. Not seen.
+
+\bibitem[ErPa90]{ErPa90} P.~Erd\H{o}s and J.~Pach, \emph{Variations on the theme of repeated distances},
+Combinatorica 10 (1990), 261--269. Not seen.
+
+\bibitem[FC]{FC} Google DeepMind, \emph{formal-conjectures}, file
+\file{FormalConjectures/ErdosProblems/654.lean}, commit \texttt{86a2f58},
+\url{https://github.com/google-deepmind/formal-conjectures}.
+
+\bibitem[Fe26]{Fe26} T.~Feng et al., \emph{Semi-autonomous mathematics discovery with Gemini: a case study on
+the Erd\H{o}s problems}, arXiv:2601.22401v3 (2026).
+
+\bibitem[Fi02]{Fi02} P.~Fishburn, \emph{A remarkable eight-point planar configuration}, Discrete Math.\ 252
+(2002), 103--122. Review only seen.
+
+\bibitem[HP34]{HP34} H.~Hopf and E.~Pannwitz, \emph{Aufgabe Nr.~167}, Jahresber.\ Deutsch.\ Math.-Verein.\ 43
+(1934), 114.
+
+\bibitem[Iw]{Iw} Claude Opus~5.5 and Gemini Neon, coordinated and released by S.~Iwama, \emph{Erd\H{o}s Problem
+\#654: pinned-distance bounds without four concyclic points, and $f(7)=4$}, version~1.0 of 29 November 2026 and
+version~1.1 of 3 December 2026, Zenodo, \url{https://doi.org/10.5281/zenodo.24659458};
+\url{https://github.com/ai-math-notes/erdos-654}. Not peer reviewed.
+
+\bibitem[NS]{NS} H.~Nozaki and M.~Shinohara, \emph{On a generalization of distance sets}, J.\ Combin.\ Theory
+Ser.~A 117 (2010), 810--826; arXiv:0906.0199.
+
+\bibitem[PA]{PA} J.~Pach and P.~K.~Agarwal, \emph{Combinatorial geometry}, Wiley, 1995.
+
+\bibitem[PdZ]{PdZ} J.~Pach and F.~de~Zeeuw, \emph{Distinct distances on algebraic curves in the plane}, Combin.\
+Probab.\ Comput.\ 26 (2017), 99--117; arXiv:1308.0177.
+
+\bibitem[PT02]{PT02} J.~Pach and G.~Tardos, \emph{Isosceles triangles determined by a planar point set}, Graphs
+Combin.\ 18 (2002), 769--779. Its main result is cited from memory; the paper was not re-read for this note.
+
+\bibitem[RSdZ]{RSdZ} O.~E.~Raz, M.~Sharir and F.~de~Zeeuw, \emph{Polynomials vanishing on Cartesian products:
+the Elekes--Szab\'o theorem revisited}, Duke Math.\ J.\ 165 (2016), 3517--3566; arXiv:1504.05012.
+
+\bibitem[Sa]{Sa} GitHub user \texttt{sallerk}, \emph{Erd\H{o}s \#654: exact small values of the pinned distance
+count}, directory \file{p654} of the repository \url{https://github.com/sallerk/erdos-notes}, commits of 2--7
+September 2026. AI-assisted, not peer reviewed.
+
+\bibitem[SC]{SC} GitHub user \texttt{1337isnot1337} and collaborators (``Solved Conjectures''), directory
+\file{results/erdos-general-position-pinned-distances} of the repository
+\url{https://github.com/1337isnot1337/solved-conjectures}, files first committed 26--27 November 2026; read at
+commit \texttt{f4dc8be} and at the head of 4 December 2026. Produced with AI systems according to its own
+description; not refereed.
+
+\bibitem[SSS]{SSS} M.~Sharir, A.~Sheffer and J.~Solymosi, \emph{Distinct distances on two lines}, J.\ Combin.\
+Theory Ser.~A 120 (2013), 1732--1736; arXiv:1302.3081.
+
+\end{thebibliography}
+
+\end{document}

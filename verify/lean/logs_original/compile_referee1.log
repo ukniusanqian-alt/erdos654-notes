@@ -1,0 +1,9 @@
+Erdos654Third.exists_card_div_three_le : ∀ (A : Finset ℝ²),
+  NoFourConcyclic ↑A → 2 ≤ #A → ∃ x ∈ A, ↑(#A) / 3 ≤ ↑(distinctDistancesFrom A x)
+'Erdos654Third.exists_card_div_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+def EuclideanGeometry.NoFourConcyclic : Set ℝ² → Prop :=
+fun X => ∀ T ⊆ X, T.ncard = 4 → ¬Cospherical T
+def distinctDistancesFrom.{u_1} : {X : Type u_1} → [MetricSpace X] → Finset X → X → ℕ :=
+fun {X} [MetricSpace X] points pt => #(image (fun x => dist x pt) (points.erase pt))
+( lake env lean <repo>/654-referee/lean/Referee1.lean; )  24.00s user 13.02s system 53% cpu 1:09.41 total
+exit=0

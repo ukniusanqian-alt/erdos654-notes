@@ -1,0 +1,5 @@
+x+y                                      test value: 0
+x*y                                      test value: 0
+x^2+y^2 (orthogonal lines)               test value: 0
+(x-y)^2+h^2 (parallel lines)             test value: 0
+x^2-2*gamma*x*y+y^2 (general angle)      test value: gamma*(gamma - 1)*(gamma + 1)*(x - y)*(x + y)/((gamma*x - y)**2*(-gamma*y + x)**2)

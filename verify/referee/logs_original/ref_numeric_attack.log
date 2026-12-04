@@ -1,0 +1,8 @@
+!! 149 5 [0, 0, 1, 1, 2, 0, 2, 3, 3, 3] C1 CONTRADICTION: realisation of a C1 pattern
+!! 124 5 [0, 0, 1, 1, 0, 1, 2, 3, 3, 2] C1 CONTRADICTION: realisation of a C1 pattern
+lemmas attacked: 382, starts each: 120
+   ('C1', 'CONTRADICTION') 2
+   ('C1', 'none-found') 351
+   ('C2', 'C2-consistent') 28
+   ('C2', 'none-found') 1
+<repo>/654/venv/bin/python scripts/ref_numeric_attack.py 12  1752.74s user 18.60s system 356% cpu 8:17.31 total

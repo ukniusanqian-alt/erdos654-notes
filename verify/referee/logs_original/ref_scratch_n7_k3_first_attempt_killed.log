@@ -1,0 +1,2 @@
+n=7 k=3  (from scratch)
+level 4: raw extensions 129, candidates (all proper sub-patterns survive) 25, verdicts {'C1': 1, None: 21, 'C2': 2, 'TIMEOUT': 1}, survivors 22  (150s)

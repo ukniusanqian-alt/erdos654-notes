@@ -1,0 +1,5 @@
+n=5 k=2  (from scratch)
+level 4: raw extensions 27, candidates (all proper sub-patterns survive) 8, verdicts {'C1': 1, None: 6, 'C2': 1}, survivors 6  (0s)
+level 5: raw extensions 54, candidates (all proper sub-patterns survive) 8, verdicts {'C1': 7, 'C2': 1}, survivors 0  (0s)
+RESULT n=5 k=2: surviving 5-point patterns: 0
+python3 scripts/ref_scratch.py 5 2 $PY 120 6  1.15s user 0.33s system 298% cpu 0.497 total

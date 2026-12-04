@@ -1,0 +1,5 @@
+n=5 k=2 ; lemma patterns read: 10 ; distinct canonical: {4: 2, 5: 8}
+level 3: 3 patterns
+level 4: raw extensions 27, killed by lemmas 2, surviving patterns up to isomorphism 6  (0.0s)
+level 5: raw extensions 54, killed by lemmas 54, surviving patterns up to isomorphism 0  (0.0s)
+RESULT n=5 k=2 : surviving 5-point patterns = 0

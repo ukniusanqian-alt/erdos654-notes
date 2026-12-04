@@ -1,0 +1,21 @@
+n=4 triangle+centre                        n= 4  D(x)=[2, 2, 2, 1]  D(A)=2  concyclic 4-sets=0  collinear triples=0  general position=True  -> OK
+n=6 two axes (0,+-1),(0,+-3),(+-sqrt27,0)  n= 6  D(x)=[3, 3, 3, 3, 3, 3]  D(A)=3  concyclic 4-sets=0  collinear triples=4  general position=False  -> OK
+  n=5 subset (drop 0)                      n= 5  D(x)=[3, 2, 2, 3, 3]  D(A)=3  concyclic 4-sets=0  collinear triples=1  general position=False  -> OK
+  n=5 subset (drop 1)                      n= 5  D(x)=[3, 2, 2, 3, 3]  D(A)=3  concyclic 4-sets=0  collinear triples=1  general position=False  -> OK
+  n=5 subset (drop 2)                      n= 5  D(x)=[3, 2, 3, 3, 3]  D(A)=3  concyclic 4-sets=0  collinear triples=1  general position=False  -> OK
+  n=5 subset (drop 3)                      n= 5  D(x)=[2, 3, 3, 3, 3]  D(A)=3  concyclic 4-sets=0  collinear triples=1  general position=False  -> OK
+  n=5 subset (drop 4)                      n= 5  D(x)=[3, 3, 3, 3, 2]  D(A)=3  concyclic 4-sets=0  collinear triples=4  general position=False  -> OK
+  n=5 subset (drop 5)                      n= 5  D(x)=[3, 3, 3, 3, 2]  D(A)=3  concyclic 4-sets=0  collinear triples=4  general position=False  -> OK
+n=7 two axes + origin                      n= 7  D(x)=[4, 4, 4, 4, 4, 4, 3]  D(A)=4  concyclic 4-sets=0  collinear triples=11  general position=False  -> OK
+n=8  (+-1,+-2 ; +-3,+-4)                   n= 8  D(x)=[5, 5, 5, 5, 5, 5, 5, 5]  D(A)=5  concyclic 4-sets=0  collinear triples=8  general position=False  -> OK
+n=9  same + origin                         n= 9  D(x)=[5, 5, 6, 6, 6, 6, 6, 6, 4]  D(A)=6  concyclic 4-sets=0  collinear triples=20  general position=False  -> OK
+n=10 (+-1,+-2,+-3 ; +-4,+-5)               n=10  D(x)=[6, 6, 6, 6, 6, 6, 6, 6, 6, 6]  D(A)=6  concyclic 4-sets=0  collinear triples=24  general position=False  -> OK
+n=11 same + origin                         n=11  D(x)=[6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 5]  D(A)=7  concyclic 4-sets=0  collinear triples=45  general position=False  -> OK
+n=6 prism (general position)               n= 6  D(x)=[3, 3, 3, 3, 3, 3]  D(A)=3  concyclic 4-sets=0  collinear triples=0  general position=True  -> OK
+  n=5 prism subset (drop 0)                n= 5  D(x)=[3, 3, 3, 2, 2]  D(A)=3  concyclic 4-sets=0  collinear triples=0  general position=True  -> OK
+  n=5 prism subset (drop 1)                n= 5  D(x)=[3, 3, 2, 3, 2]  D(A)=3  concyclic 4-sets=0  collinear triples=0  general position=True  -> OK
+  n=5 prism subset (drop 2)                n= 5  D(x)=[3, 3, 2, 2, 3]  D(A)=3  concyclic 4-sets=0  collinear triples=0  general position=True  -> OK
+  n=5 prism subset (drop 3)                n= 5  D(x)=[3, 2, 2, 3, 3]  D(A)=3  concyclic 4-sets=0  collinear triples=0  general position=True  -> OK
+  n=5 prism subset (drop 4)                n= 5  D(x)=[2, 3, 2, 3, 3]  D(A)=3  concyclic 4-sets=0  collinear triples=0  general position=True  -> OK
+  n=5 prism subset (drop 5)                n= 5  D(x)=[2, 2, 3, 3, 3]  D(A)=3  concyclic 4-sets=0  collinear triples=0  general position=True  -> OK
+ALL OK

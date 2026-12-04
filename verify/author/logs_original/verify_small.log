@@ -1,0 +1,13 @@
+lemmas: n5_k2 10, n6_k3 382; unrefuted 6-point patterns 8
+I5 (n=5,k=2): clauses=1585  [('cadical153', 'UNSAT', 0.0)]
+I6 (n=6,k=3, eight patterns forbidden): clauses=280485  [('cadical153', 'UNSAT', 111.8)]
+I7 (n=7,k=3): clauses=1519280  [('cadical153', 'UNSAT', 327.1)]
+SAT part: ALL UNSAT
+   sympy re-check 50/382 t=0s not confirmed=0
+   sympy re-check 100/382 t=2s not confirmed=0
+   sympy re-check 150/382 t=32s not confirmed=0
+   sympy re-check 200/382 t=66s not confirmed=0
+   sympy re-check 250/382 t=120s not confirmed=0
+   sympy re-check 300/382 t=167s not confirmed=0
+   sympy re-check 350/382 t=222s not confirmed=0
+sympy re-check finished: 382 lemmas, not confirmed: 0

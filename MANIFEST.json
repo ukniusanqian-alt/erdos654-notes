@@ -1,0 +1,425 @@
+{
+ "header_begin": "# >>> 654-pub header (added when the file was copied into this repository; nothing else changed)\n",
+ "header_end": "# <<< 654-pub header\n",
+ "lean_header_begin": "-- >>> 654-pub header (added when the file was copied into this repository; nothing else changed)\n",
+ "lean_header_end": "-- <<< 654-pub header\n",
+ "files": [
+  {
+   "path": "verify/author/cegar.py",
+   "role": "author",
+   "original_sha256": "00b6c574457748696ac9e74b05f337634024cdac6a68850b1c0c2fe84859e514",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/gbtools.py",
+   "role": "author",
+   "original_sha256": "3fb1fd677f94ada7c049187ba3e3ae534a464b59aad617e5774ceeef2e6bdec9",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/extend.py",
+   "role": "author",
+   "original_sha256": "54a368e71e4e4ecb1900e5fdd588aaa20ed457aecfe210efc47f9d79466ce043",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/verify_small.py",
+   "role": "author",
+   "original_sha256": "0369783bbc282a74815384831e78526e57b0852328305fba91d0511adefa28a9",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/verify_quick.py",
+   "role": "author",
+   "original_sha256": "ea697fcbbf7612993ca084cfc82f4e81716c0f074ab304f565de2bc3198f800c",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/recheck_lemmas.py",
+   "role": "author",
+   "original_sha256": "ddc7a353b52f18cd56a9459eaf79f687fb68dbe640f77428de3b55ef9e1b6363",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/verify_configs.py",
+   "role": "author",
+   "original_sha256": "b71084176dfbcce7487fa4764bd9a9021a4835dad7008a4d1870cc63e3219471",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/verify_gp6.py",
+   "role": "author",
+   "original_sha256": "a40397c838568568c06a09d6758dc7aedc5dbeedb1acc4aa05897e58b4bd9d67",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/verify_gp7.py",
+   "role": "author",
+   "original_sha256": "1aafc4a733c959b1efc47d45aa90b5bddadcfc629b9b7c7a263adf16ec491383",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/check_special.py",
+   "role": "author",
+   "original_sha256": "4de46a1baa544fba64b127cdd881be0d95d0ba8a65d1a864f7d43a5bb8744cd7",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/check_lemma1.py",
+   "role": "author",
+   "original_sha256": "d8ea268fd0483f85375d503726c61cb5581a0104a8eb90842609f6f594ad5ec6",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/axes_search.py",
+   "role": "author",
+   "original_sha256": "bda7f2d95ad0e4e83e7d8da0e7a0d3cb0b59192346c26aa9b71a22618bf69a15",
+   "header_added": true
+  },
+  {
+   "path": "verify/author/logs_original/verify_small.log",
+   "role": "author",
+   "original_sha256": "c74366ccceb8cabcbfe429dcb50ba877989fd4ec17499c453191efd8703bac17",
+   "header_added": false
+  },
+  {
+   "path": "verify/author/logs_original/recheck_lemmas.log",
+   "role": "author",
+   "original_sha256": "4d1643cd349bcd525bd9d19f348ac402187bceceb788d73c619f05a8ee15a989",
+   "header_added": false
+  },
+  {
+   "path": "verify/author/logs_original/verify_quick_I6_glucose.log",
+   "role": "author",
+   "original_sha256": "dcc5a8faf0682a6afaa9faa99b0857561e224abc1f4dd14a7245935a42a29307",
+   "header_added": false
+  },
+  {
+   "path": "verify/author/logs_original/verify_quick_I7_glucose.log",
+   "role": "author",
+   "original_sha256": "bdae6fec2ea36601ebe095fbe65e1cc3d0d06de3a3c531c962c28674af5c8f4a",
+   "header_added": false
+  },
+  {
+   "path": "data/cegar_n5_k2.json",
+   "role": "author",
+   "original_sha256": "2b1514cb7c3071c3c0c6b5b5944a9004585800a1c93176d1286c2b0cb01f2af8",
+   "header_added": false
+  },
+  {
+   "path": "data/cegar_n6_k3.json",
+   "role": "author",
+   "original_sha256": "783d6b258b2cccc41df633e9d4a8dd00412d59191ca31cd31ac62b69ba0d045a",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/scripts/ref_cert_coord.py",
+   "role": "referee",
+   "original_sha256": "dff585cbd5d8c06a4169244ce103830874e283799c639b1f28addbf61be43db1",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_cert_coord_sympy.py",
+   "role": "referee",
+   "original_sha256": "256096998bc5f105a59f9688c8ada9f2e8ae16e8b93d18fa8748504844678583",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_cert_driver.py",
+   "role": "referee",
+   "original_sha256": "726270edb8173fe9fe39f06fcd934f6990743764346139eb631ffc40582cffdf",
+   "header_added": true,
+   "changed_for_publication": "absolute paths of the original working directories replaced by paths relative to the repository"
+  },
+  {
+   "path": "verify/referee/scripts/ref_compare_scratch.py",
+   "role": "referee",
+   "original_sha256": "1b41b1f52fd1b1dd618ffe5e1ae0a7e2f37487b2ad553bb6531ebce9c4d1a88e",
+   "header_added": true,
+   "changed_for_publication": "absolute paths of the original working directories replaced by paths relative to the repository"
+  },
+  {
+   "path": "verify/referee/scripts/ref_configs.py",
+   "role": "referee",
+   "original_sha256": "caab3d54bc20f9bada833263b46a2e2de5208522ccf3ee8b67376e35cf864da5",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_crosstab.py",
+   "role": "referee",
+   "original_sha256": "5d429e393a8826527dc1e2103c9eb57e4780b3b326015860ea16815aab55e748",
+   "header_added": true,
+   "changed_for_publication": "absolute paths of the original working directories replaced by paths relative to the repository"
+  },
+  {
+   "path": "verify/referee/scripts/ref_enum.py",
+   "role": "referee",
+   "original_sha256": "ef1e0ca128dbac89b523774bc674f2079549283661bce0c9e9dd6ebb4032eb84",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_find_cert.py",
+   "role": "referee",
+   "original_sha256": "712c8b2d11602c702c595fafda23a6262dc00a8221b9665a9b6077f2212f23d1",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_gp7.py",
+   "role": "referee",
+   "original_sha256": "e2b0e312624f53525c5e69454e502f2325c51fbfa07f27fe39f7eba76ad3c548",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_inspect_numeric.py",
+   "role": "referee",
+   "original_sha256": "c0e2e30f07b8f055f05c7120d5676bb22e098e9aba20cf9a3b3ec119a9088c8a",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_lemma1_dense.py",
+   "role": "referee",
+   "original_sha256": "7b4c8ab85ff3351ffec3661c86f441dbf373a9a26828e564602757f4e0edc428",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_lines_experiments.py",
+   "role": "referee",
+   "original_sha256": "b800042dc533c84773ac68a08072c7f78efb57bf1b19b0287b606f5cf9bdfe92",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_numeric_attack.py",
+   "role": "referee",
+   "original_sha256": "a3549d139e34ac095a7168a5ee7836cd30357ea80c052ee6f8d7b9d201a602d3",
+   "header_added": true,
+   "changed_for_publication": "absolute paths of the original working directories replaced by paths relative to the repository"
+  },
+  {
+   "path": "verify/referee/scripts/ref_numeric_one.py",
+   "role": "referee",
+   "original_sha256": "ebe72f770f31fcddccca8353f068b3716af7d92657faad5a349bf3b531b24b2e",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_numeric_polish.py",
+   "role": "referee",
+   "original_sha256": "aa79df61935408d795a864cf619784fa878ed540fc7ce5e6e68d2385ea3f0f3b",
+   "header_added": true,
+   "changed_for_publication": "absolute paths of the original working directories replaced by paths relative to the repository"
+  },
+  {
+   "path": "verify/referee/scripts/ref_ptolemy_identity.py",
+   "role": "referee",
+   "original_sha256": "1efa8a22f135e44b25b6ec3f8d70d0e499f56cd7d7a5009b9a243d18157667a8",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_scratch.py",
+   "role": "referee",
+   "original_sha256": "62170823988d0a88ac008466333b360717e049c664ffd6e75d27d365ef0abae8",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_special.py",
+   "role": "referee",
+   "original_sha256": "1561b47487388e54686a8c5051a8381ca4c75a3b9b9f5d4d2faaa93d40e9b9ce",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/scripts/ref_special_calibration.py",
+   "role": "referee",
+   "original_sha256": "90e01ebab5b26a99e7efb0d407b22f154b1038c8ec7b6c8afc03869752486eb7",
+   "header_added": true
+  },
+  {
+   "path": "verify/referee/logs_original/ref_cert_coord.log",
+   "role": "referee",
+   "original_sha256": "ff4971fee35898b1b5ac1a29b97794ef92c41482c3196c659c96380c967caf29",
+   "header_added": false
+  },
+  {
+   "path": "data/referee/ref_cert_coord_results.json",
+   "role": "referee",
+   "original_sha256": "bd85043c7f7a3d7c41b09a657488c47125a5a71b5eea5db4e333c96788b2e8fc",
+   "header_added": false
+  },
+  {
+   "path": "data/referee/ref_cert_coord_sympy_all.json",
+   "role": "referee",
+   "original_sha256": "10ee1e45d4eb890cf57a55382bcb1cbac309b85a5d219882bf85d6d68c27c9e6",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_cert_coord_sympy_all.log",
+   "role": "referee",
+   "original_sha256": "bca53fdac14afec058f50c344e6c5ee0dcf558eec89e6a9e4d6a32282d8d219d",
+   "header_added": false
+  },
+  {
+   "path": "data/referee/ref_cert_coord_sympy_sample.json",
+   "role": "referee",
+   "original_sha256": "4e38e8d559778bc7958ad48c2af56296473d17353f345f9b6226d16b0e9086d0",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_cert_coord_sympy_sample.log",
+   "role": "referee",
+   "original_sha256": "920a86ec2916b36ee61a81da74817539ae922d4753e7f2606c251f756054800c",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_compare_scratch.log",
+   "role": "referee",
+   "original_sha256": "b35772ca47e536a63f5efeb2a432d972b721a14c95b7e877ab90daca3e5e28ba",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_configs.log",
+   "role": "referee",
+   "original_sha256": "b1480a467f4d07fddc8382d49cd8083f59bd24fadad70f21c105f6234109ebc6",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_crosstab.log",
+   "role": "referee",
+   "original_sha256": "30daaade08574751034c22c5adb025da136d3af0c81065ae62e0286528905b9d",
+   "header_added": false
+  },
+  {
+   "path": "data/referee/ref_enum_n5_k2.json",
+   "role": "referee",
+   "original_sha256": "75282d7feb8bd69e77be4088dba87761b70fa35d6c4db35d61e2e10464838791",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_enum_n5_k2.log",
+   "role": "referee",
+   "original_sha256": "2182d35a243cc128008d617cf46432a28dd9011bb10c9525b2c39dad1b1a82e4",
+   "header_added": false
+  },
+  {
+   "path": "data/referee/ref_enum_n7_k3.json",
+   "role": "referee",
+   "original_sha256": "e83a9526267bc39885b906056d88b848e26f5b647d03f6a0ef27fa1f473dbab0",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_enum_n7_k3.log",
+   "role": "referee",
+   "original_sha256": "59eaeaf6d3901250fb2a60b773d003d9e2b1b720473af9ff5c0028a019d082f7",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_gp7.log",
+   "role": "referee",
+   "original_sha256": "89ba5329805f4c51809269c65845b04f83105fcd387b0d6b86df9784da212ac7",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_lemma1_dense.log",
+   "role": "referee",
+   "original_sha256": "ac65527d88692628549ebc358b3c2ca061dab05e169ee7ac6d6f2c9b3e0dc6b0",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_lines_experiments.log",
+   "role": "referee",
+   "original_sha256": "dd042942625c3c51eca60bc5a6cc8346b72d4bfcfdefc3de41b119473f576113",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_numeric_attack.log",
+   "role": "referee",
+   "original_sha256": "f873af5b49da729e3936dcd7e111cd6b82e5bf1df706d99b14d0fe0735d5b115",
+   "header_added": false,
+   "changed_for_publication": "absolute prefix of the original working directories replaced by <repo>"
+  },
+  {
+   "path": "verify/referee/logs_original/ref_numeric_polish.log",
+   "role": "referee",
+   "original_sha256": "0e5697d86a8248a31c6f9853932c097c815aa0d43365cbebf0785df02aaf8e99",
+   "header_added": false,
+   "changed_for_publication": "absolute prefix of the original working directories replaced by <repo>"
+  },
+  {
+   "path": "verify/referee/logs_original/ref_ptolemy_identity.log",
+   "role": "referee",
+   "original_sha256": "3eb299cd6368fb9674a1f8ea5866aaf48d887c7c92e46f2b140473b2a10e6743",
+   "header_added": false
+  },
+  {
+   "path": "data/referee/ref_scratch_n5_k2.json",
+   "role": "referee",
+   "original_sha256": "e662017e583e6ef7716e9cad2c1acd7e8b236c43b27ac9822de1dd0ed3529b9f",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_scratch_n5_k2.log",
+   "role": "referee",
+   "original_sha256": "cc4c99374cb33a19f030157622c3371beec4974ad24ad858240b0ff62d11fe17",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_scratch_n7_k3.log",
+   "role": "referee",
+   "original_sha256": "01c44df4eaad1d571ed112e79d352411672e72b33cb17041d6c8edfede739d86",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_scratch_n7_k3_first_attempt_killed.log",
+   "role": "referee",
+   "original_sha256": "0702799ed8fffd27f80b191d53d3a736e90fc41c6861a6f3488b427a44cc0467",
+   "header_added": false
+  },
+  {
+   "path": "data/referee/ref_scratch_n7_k3_prescreen.json",
+   "role": "referee",
+   "original_sha256": "76647160a963655af8fff86a8eb116dcd156e1470635d654830e916104dade6f",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_special.log",
+   "role": "referee",
+   "original_sha256": "ac644d16ca62dd95d8240f6d7a8bb496e38a61c3b29bb55a85fbb5b6d4a81751",
+   "header_added": false
+  },
+  {
+   "path": "verify/referee/logs_original/ref_special_calibration.log",
+   "role": "referee",
+   "original_sha256": "a05bc135de07998b860e69e034c58706ac81665d69a14afc59ddc59138a09d00",
+   "header_added": false
+  },
+  {
+   "path": "verify/lean/Erdos654ThirdFC.lean",
+   "role": "author",
+   "original_sha256": "a6884c07b4b7a9b5ffb0c4d42d18607035d5f473ce512aaa5758be04f0bf7629",
+   "header_added": true
+  },
+  {
+   "path": "verify/lean/Referee1.lean",
+   "role": "referee",
+   "original_sha256": "fed8ff9b9b549751e4767f8f7ea40b0da0cc461cfe111dfffe4b4636d8437a7f",
+   "header_added": true
+  },
+  {
+   "path": "verify/lean/logs_original/compile_orig.log",
+   "role": "referee",
+   "original_sha256": "9eb3fd7e407ab89f08944947930d0e3897fa8cf255407a3c3d022798bd079eba",
+   "header_added": false
+  },
+  {
+   "path": "verify/lean/logs_original/compile_referee1.log",
+   "role": "referee",
+   "original_sha256": "6667ac18c10ceee3666858db77423cb9ee7bf9428929d6878b874aeabec3b3a9",
+   "header_added": false,
+   "changed_for_publication": "absolute prefix of the original working directories replaced by <repo>"
+  },
+  {
+   "path": "data/cegar_cache.json",
+   "role": "author",
+   "original_sha256": "0fcf5463dc94c2e74c11852eb9139c61eb35a07bf8515fe986a6f1f154bc8084",
+   "header_added": false
+  }
+ ],
+ "changed_header_begin": "# >>> 654-pub header (added when the file was copied into this repository)\n"
+}

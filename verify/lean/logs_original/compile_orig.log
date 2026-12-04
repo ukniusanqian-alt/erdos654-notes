@@ -1,0 +1,2 @@
+( lake env lean ; )  22.90s user 11.43s system 64% cpu 52.939 total
+exit=0

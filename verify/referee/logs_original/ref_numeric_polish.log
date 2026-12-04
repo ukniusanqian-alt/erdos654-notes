@@ -1,0 +1,5 @@
+flagged patterns: 2
+pattern #149 m=5 [0, 0, 1, 1, 2, 0, 2, 3, 3, 3] C1: candidates polished 6, genuine 0 ; best candidate: min(length,gap) before polish 5.41e-06 -> after 1.9e-14 (residual 1.73e-18)
+pattern #124 m=5 [0, 0, 1, 1, 0, 1, 2, 3, 3, 2] C1: candidates polished 6, genuine 0 ; best candidate: min(length,gap) before polish 6.95e-06 -> after 2.7e-14 (residual 1.93e-18)
+TOTAL genuine realisations of certified-unrealisable patterns: 0
+<repo>/654/venv/bin/python scripts/ref_numeric_polish.py   11.34s user 0.12s system 99% cpu 11.489 total

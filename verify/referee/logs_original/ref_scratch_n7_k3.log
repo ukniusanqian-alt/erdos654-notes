@@ -1,0 +1,8 @@
+n=7 k=3  (from scratch)
+level 4: raw extensions 129, candidates (all proper sub-patterns survive) 25, verdicts {'C1': 1, 'numeric-real': 21, 'C2': 2, None: 1}, survivors 22  (2s)
+level 5: raw extensions 3239, candidates (all proper sub-patterns survive) 339, verdicts {'C1': 142, 'numeric-real': 161, 'C2': 21, None: 14, 'TIMEOUT': 1}, survivors 176  (233s)
+level 6: raw extensions 38302, candidates (all proper sub-patterns survive) 230, verdicts {'C1': 214, 'C2': 8, None: 2, 'numeric-real': 6}, survivors 8  (258s)
+level 7: raw extensions 686, candidates (all proper sub-patterns survive) 0, verdicts {}, survivors 0  (0s)
+RESULT n=7 k=3: surviving 7-point patterns: 0
+timeout 3600 python3 -u scripts/ref_scratch.py 7 3 $PY 150 5 $V  1356.50s user 67.28s system 288% cpu 8:13.40 total
+exit=0

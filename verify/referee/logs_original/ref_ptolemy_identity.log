@@ -1,0 +1,2 @@
+det D + 4*incircle^2 == 0 : True
+CM3 - 4*orient^2 == 0     : True

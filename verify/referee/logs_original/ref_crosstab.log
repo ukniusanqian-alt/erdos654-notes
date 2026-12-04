@@ -1,0 +1,17 @@
+  m=4  referee=C1            author cache=bad            : 1
+  m=4  referee=C2            author cache=bad            : 2
+  m=4  referee=None          author cache=ok-unrefuted   : 1
+  m=4  referee=numeric-real  author cache=ok-numeric     : 21
+  m=5  referee=C1            author cache=bad            : 142
+  m=5  referee=C2            author cache=bad            : 21
+  m=5  referee=None          author cache=ok-timeout     : 1
+  m=5  referee=None          author cache=ok-unrefuted   : 13
+  m=5  referee=TIMEOUT       author cache=ok-timeout     : 1
+  m=5  referee=numeric-real  author cache=ok-numeric     : 161
+  m=6  referee=C1            author cache=bad            : 53
+  m=6  referee=C1            author cache=not in cache   : 161
+  m=6  referee=C2            author cache=bad            : 3
+  m=6  referee=C2            author cache=not in cache   : 5
+  m=6  referee=None          author cache=not in cache   : 2
+  m=6  referee=numeric-real  author cache=not in cache   : 6
+contradictory cells (one side has a realisation, the other a refutation): 0
